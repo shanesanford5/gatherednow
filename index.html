@@ -185,6 +185,7 @@
   .special-actions .secondary{border:1.5px solid var(--line2);color:var(--text)}
   .special-flyer{display:block;width:100%;height:220px;object-fit:cover;object-position:top}
   @media(min-width:900px){.special-flyer{height:100%;min-height:300px}}
+  @media(min-width:900px){.special-card.no-flyer{grid-template-columns:132px 1fr}}
 
   .need-grid{display:grid;grid-template-columns:1fr;gap:.75rem;margin-top:18px}
   @media(min-width:640px){.need-grid{grid-template-columns:1fr 1fr}}
@@ -276,7 +277,7 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="pill"><span class="dot" aria-hidden="true"></span> Seacoast New Hampshire &middot; Starting in Dover</span>
+        <span class="pill"><span class="dot" aria-hidden="true"></span> Seacoast New Hampshire &amp; Southern Maine &middot; 25 towns</span>
         <h1>Something is happening at a church <span class="accent">near you, today.</span></h1>
         <p class="lede">One place to find services, Bible studies, prayer meetings, youth groups, recovery groups, and community meals &mdash; every day of the week, not just Sunday.</p>
 
@@ -423,7 +424,7 @@
         <div class="inner">
           <h3>Churches already gathering here</h3>
           <div id="churchList"></div>
-          <p class="fineprint">Starter directory for the Seacoast launch. Times are each church&rsquo;s regular weekly pattern &mdash; always worth a quick check on the church&rsquo;s own page before you head out.</p>
+          <p class="fineprint">The Seacoast directory &mdash; 25 towns, Dover to York. Times are each church&rsquo;s regular weekly pattern &mdash; always worth a quick check on the church&rsquo;s own page before you head out.</p>
         </div>
       </div>
 
@@ -528,6 +529,139 @@ var CHURCHES = [
 ];
 function churchById(id){ for (var i=0;i<CHURCHES.length;i++) if (CHURCHES[i].id===id) return CHURCHES[i]; return CHURCHES[0]; }
 
+/* Seacoast sweep additions (Dec 5, 2026): fill in denomination / distance /
+   ZIP for starter churches that were missing them, so their listings and
+   detail cards render completely. */
+var CHURCH_PATCH = {
+  11: { denomination: "Catholic", distanceMi: 12.3, zip: "03801" },
+  12: { denomination: "Catholic", distanceMi: 0.7, zip: "03820" },
+  13: { distanceMi: 7.8, zip: "03824" },
+  14: { distanceMi: 12.3, zip: "03801" },
+  15: { denomination: "Baptist", distanceMi: 12.3, zip: "03801" },
+  16: { denomination: "Episcopal", distanceMi: 17.0, zip: "03833" },
+  17: { distanceMi: 1.0, zip: "03820" },
+  18: { denomination: "United Methodist", distanceMi: 9.4, zip: "03840" },
+  19: { denomination: "Catholic", distanceMi: 17.0, zip: "03833" },
+  20: { denomination: "Catholic", distanceMi: 8.6, zip: "03867" }
+};
+for (var _pid in CHURCH_PATCH){ var _pc = churchById(parseInt(_pid,10)); for (var _pk in CHURCH_PATCH[_pid]) _pc[_pk] = CHURCH_PATCH[_pid][_pk]; }
+
+/* 101 new churches verified from their own official websites in the
+   Dec 5, 2026 Seacoast sweep. Tuple: [name, town, state, denomination,
+   distanceMi from Dover, zip, address, website, pastor] — blank fields are
+   facts the church's own site did not state. Distances are approximate
+   road miles from Dover. */
+var EXTRA_CHURCHES = [
+  ["Annunciation Greek Orthodox Church","Dover","NH","Greek Orthodox",1.0,"03820","","https://annunciationdover.org/",""],
+  ["Heritage Baptist Church","Dover","NH","Baptist",1.8,"03820","186 Dover Point Road, Dover, NH 03820","https://hbcdover.com/",""],
+  ["Hope Community Church","Dover","NH","",1.2,"03820","197 Sixth Street, Dover, NH 03820","http://www.hopechurchindover.org/",""],
+  ["New Frontiers Church","Dover","NH","",0.5,"03820","32 Pearl St., Dover, NH 03820","https://www.newfrontierschurch.com/dover",""],
+  ["Pilgrim Presbyterian Church","Dover","NH","",2.0,"03820","20 Seaborne Dr, Dover, NH 03820","https://www.pilgrimpresbyterian.net/",""],
+  ["St. George Maronite Catholic Church","Dover","NH","Maronite Catholic",0.8,"03820","15 Chapel Street, Dover, NH","http://stgeorgemaronite.org/",""],
+  ["St. Thomas' Episcopal Church","Dover","NH","Episcopal",0.5,"03820","5 Hale Street, Dover, NH 03820","http://www.stdover.org/","Rev. Sue Poulin"],
+  ["Community Baptist Church","Rochester","NH","Baptist",9.5,"03867","","https://come2community.org/",""],
+  ["Emmanuel Church","Rochester","NH","",9.5,"03867","","https://www.emmanuelacc.net/",""],
+  ["First United Methodist Church","Rochester","NH","United Methodist",9.0,"03867","34 South Main Street, Rochester, NH 03867","https://firstumcrochester.org/",""],
+  ["Rochester SDA Church","Rochester","NH","Seventh-day Adventist",9.5,"03867","28 Cushing Blvd, Rochester, NH 03867","https://rochesternh.adventistchurch.org/","Bob Sailer"],
+  ["St. Mary Church","Rochester","NH","Catholic",9.0,"03867","71 Lowell Street, Rochester, NH 03867","http://www.stmstpnh.org/",""],
+  ["Trinity Anglican Church","Rochester","NH","Anglican",10.0,"03867","180 Rochester Hill Road, Rochester, NH","https://www.trinity-anglicanchurch.org/",""],
+  ["BeFree Community Church","Somersworth","NH","",3.5,"03878","47 Washington Street, Somersworth, NH 03878","https://befree.church/somersworth-home",""],
+  ["Bethel International Church","Somersworth","NH","",3.5,"03878","25 Willand Drive, Somersworth, NH 03878","http://www.bethelintl.com/",""],
+  ["Christian Believers Fellowship","Somersworth","NH","",3.5,"03878","","https://www.cbfchurch.com/",""],
+  ["New Life Community","Somersworth","NH","Foursquare",3.1,"03878","49 Market St, Somersworth, NH 03878","http://www.newlife-nh.com/",""],
+  ["St. Ignatius of Loyola Parish","Somersworth","NH","Catholic",3.8,"03878","404 High Street, Somersworth, NH","http://www.stignatius-stmary.org/",""],
+  ["St. John's Anglican Catholic Church","Somersworth","NH","Anglican Catholic",3.5,"03878","","http://www.stjohnsacc.org/",""],
+  ["Tri-City Covenant Church","Somersworth","NH","CREC",3.5,"03878","","https://tricitycovenant.com/","Rev. Harold Guptill"],
+  ["St. Mary Church","Rollinsford","NH","Catholic",4.5,"03869","","http://www.stignatius-stmary.org/",""],
+  ["First Baptist Church of Farmington","Farmington","NH","Baptist",13.5,"03835","","https://www.fbcfnh.com/",""],
+  ["First Congregational Church, UCC","Farmington","NH","United Church of Christ",13.5,"03835","400 Main Street, Farmington, NH 03835","http://farmingtonnhucc.org/",""],
+  ["St. Peter Church","Farmington","NH","Catholic",13.5,"03835","90 Central Street, Farmington, NH 03835","http://www.stmstpnh.org/",""],
+  ["Christ Episcopal Church","Portsmouth","NH","Episcopal",12.5,"03801","","https://christchurchportsmouth.net/",""],
+  ["South Church","Portsmouth","NH","Unitarian Universalist",12.3,"03801","","https://www.southchurch-uu.org/",""],
+  ["First United Methodist Church","Portsmouth","NH","United Methodist",12.3,"03801","129 Miller Ave, Portsmouth, NH 03801","https://fumcportsmouth.com/",""],
+  ["Seacoast Community Church","Portsmouth","NH","",12.5,"03801","397 Lafayette Rd., Portsmouth, NH 03801","https://www.sccnh.com/",""],
+  ["Redemption Hill Church","Portsmouth","NH","",12.5,"03801","","http://redemptionhillportsmouth.com/",""],
+  ["St. John's Episcopal Church","Portsmouth","NH","Episcopal",12.3,"03801","100 Chapel Street, Portsmouth, NH 03801","http://www.stjohnsnh.org/",""],
+  ["Holy Trinity Evangelical Lutheran Church","Newington","NH","Lutheran",10.5,"03801","22 Fox Run Road, Newington, NH","http://www.htelc.com/",""],
+  ["New Castle Congregational Church","New Castle","NH","",14.5,"03854","65 Main Street, New Castle, NH 03854","https://newcastlecongregationalchurch.org/",""],
+  ["Community Congregational Church of Greenland","Greenland","NH","United Church of Christ",9.5,"03840","4 Church Lane, Greenland, NH 03840","https://www.greenlanducc.org/","Beth St. John"],
+  ["Calvary Baptist Church of Exeter","Exeter","NH","Reformed Baptist",17.0,"03833","307 Epping Road, Exeter, NH 03833","https://cbcexeterreformed.org/","D. Scott Meadows"],
+  ["Congregational Church in Exeter","Exeter","NH","United Church of Christ",17.0,"03833","21 Front Street, Exeter, NH 03833","http://www.exeterucc.org/","Emily Carrington Heath"],
+  ["Exeter Presbyterian Church","Exeter","NH","Presbyterian Church in America",17.0,"03833","73 Winter St., Exeter, NH 03833","https://www.exeterpca.org/",""],
+  ["Regeneration Church","Exeter","NH","Independent",17.0,"03833","","http://www.regenchurchnh.com/",""],
+  ["Riverside Church","Exeter","NH","",17.5,"03833","47A Hampton Falls Road, Exeter, NH 03833","https://riversidenh.org/","Aaron and Barbara Grass"],
+  ["The Father's Family Church","Exeter","NH","",17.0,"03833","","http://www.tffc-exeter.org/","Tom Burt"],
+  ["First Unitarian Universalist Society of Exeter","Exeter","NH","Unitarian Universalist",17.0,"03833","12 Elm Street, Exeter, NH 03833","https://www.exeteruu.org/","Rev. Ariel Aaronson-Eves"],
+  ["The Church of Jesus Christ of Latter-day Saints","Exeter","NH","Latter-day Saints",17.5,"03833","55 Hampton Falls Road, Exeter, NH 03833","https://local.churchofjesuschrist.org/en/us/nh/exeter/55-hampton-falls-road",""],
+  ["Faith Community Church","Hampton","NH","",20.0,"03842","112 High Street, Hampton, NH 03842","https://www.faithcommunitychurch.info/","Brian Abasciano"],
+  ["First Baptist Church","Hampton","NH","Baptist",20.0,"03842","36 Winnacunnet Road, Hampton, NH 03842","http://www.hamptonbaptist.com/","Mark Lowe"],
+  ["First Congregational Church of Hampton","Hampton","NH","United Church of Christ",20.0,"03842","127 Winnacunnet Rd., Hampton, NH 03842","http://www.fcchampton.org/","Marlayna Schmidt"],
+  ["Hampton United Methodist Church","Hampton","NH","United Methodist",20.0,"03842","525 Lafayette Road, Hampton, NH 03842","https://hamptonnhumc.org/","Thiago Vieira"],
+  ["New England Shores Baptist Church","Hampton","NH","Baptist",20.0,"03842","69 High Street, Hampton, NH 03842","https://www.hamptonchurch.com/",""],
+  ["Our Lady of the Miraculous Medal Parish","Hampton","NH","Catholic",20.0,"03842","289 Lafayette Rd, Hampton, NH 03842","https://olmmparish.org/","Fr. Gary Kosmowski"],
+  ["Saint Patrick Church","Hampton","NH","Catholic",20.5,"03842","5 Williams Street, Hampton Beach, NH","https://www.stpatsnh.org/","Jason Y. Jalbert"],
+  ["Trinity Episcopal Church","Hampton","NH","Episcopal",20.0,"03842","200 High Street, Hampton, NH","http://www.trinityhampton.org/","Rev. Leah Philbrick"],
+  ["United Church of Christ, North Hampton","North Hampton","NH","United Church of Christ",17.5,"03862","295 Atlantic Ave, North Hampton, NH 03862","http://www.uccnorthhampton.org/","Michael Gelsomini"],
+  ["First Baptist Church of Hampton Falls","Hampton Falls","NH","Baptist",19.0,"03844","3 Lincoln Ave, Hampton Falls, NH 03844","https://www.hffbc.org/","Dan Odom"],
+  ["First Congregational Society Unitarian Church","Hampton Falls","NH","Unitarian",19.0,"03844","143 Exeter Road, Hampton Falls, NH 03844","https://www.hamptonfallsunitarian.org/",""],
+  ["Brook of Hope","Seabrook","NH","Assemblies of God",22.0,"03874","49 New Zealand Rd, Seabrook, NH 03874","http://brookofhopeag.org/","Brett Clausing"],
+  ["Still Waters Church","Seabrook","NH","",22.0,"03874","920 Lafayette Rd., Unit 204A, Seabrook, NH 03874","http://www.stillwatersfellowship.org/","Darren DiBartolomeo"],
+  ["St. Elizabeth of Hungary Mission Church","Seabrook","NH","Catholic",22.0,"03874","Route 1A & Lowell St., Seabrook, NH 03874","https://olmmparish.org/","Fr. Gary Kosmowski"],
+  ["Trinity United Church","Seabrook","NH","",22.0,"03874","103 Lafayette Road, Seabrook, NH 03874","http://trinityuchurch.net/",""],
+  ["Cornerstone Baptist Church","Stratham","NH","Baptist",15.0,"03885","8 Winnicutt Rd, Stratham, NH 03885","https://cbcstratham.org/","Brian Bouchard"],
+  ["New Life Baptist Church","Stratham","NH","Baptist",15.0,"03885","10 Bunker Hill Rd., Stratham, NH 03885","https://iwantnewlife.org/","Tommy Oliver"],
+  ["Stratham Community Church","Stratham","NH","United Church of Christ",15.0,"03885","6 Emery Lane, Stratham, NH 03885","http://www.strathamchurch.org/",""],
+  ["Great Bay Anglican Church","Durham","NH","Anglican",7.8,"03824","42A Main Street, Durham, NH 03824","https://www.greatbayanglican.org/","Rev. Brandon Walsh"],
+  ["St. George's Episcopal Church","Durham","NH","Episcopal",7.8,"03824","1 Park Court, Durham, NH 03824","http://www.stgeorgesdurham.org/","Rev. Nathaniel Bourne"],
+  ["Church of St. Thomas More","Durham","NH","Catholic",7.8,"03824","6 Madbury Road, Durham, NH 03824","http://stmdurham.org/","Rev. Andrew W. Cryans"],
+  ["Newmarket Community Church","Newmarket","NH","Multi-denominational",8.0,"03857","137 Main Street, Newmarket, NH 03857","http://www.newmarketchurch.org/","Patty Marsden"],
+  ["St. Mary Church","Newmarket","NH","Catholic",8.0,"03857","182 Main Street, Newmarket, NH 03857","https://www.stmarynh.org/","Fr. Matt Mason"],
+  ["Lee Church Congregational","Lee","NH","Congregational",8.5,"03861","17 Mast Rd, Lee, NH","https://www.leechurch.org/",""],
+  ["Madbury Church","Madbury","NH","United Church of Christ",4.0,"03823","","http://www.madburychurch.org/","Rev. Debbie Gline Allen"],
+  ["Journey Church","Barrington","NH","",8.0,"03825","8 Eastern Avenue, Barrington, NH 03825","https://thejourneynh.com/",""],
+  ["First Congregational Church of Barrington","Barrington","NH","Conservative Congregational",8.0,"03825","710 Franklin Pierce Highway, Barrington, NH 03825","https://fccbnh.churchcenter.com/home","Scott Littlefield"],
+  ["BeFree Community Church","Barrington","NH","Evangelical Free Church of America",8.0,"03825","118 Church Street, Barrington, NH 03825","https://befree.church/barrington-home","Chris Clinch"],
+  ["Chapel of the Nativity","Barrington","NH","Catholic",8.5,"03825","731 Rt. 9, Barrington, NH 03825","https://poadovernh.org/",""],
+  ["The Commons Covenant Church","Barrington","NH","Evangelical Covenant",8.0,"03825","710 Franklin Pierce Hwy., Barrington, NH 03825","https://www.churchofthecommons.org/contact","Chris Bannon"],
+  ["Epping Bible Church","Epping","NH","",15.5,"03042","","https://www.eppingbiblechurch.org/",""],
+  ["St. Joseph Parish","Epping","NH","Catholic",15.5,"03042","200 Pleasant Street, Epping, NH 03042","http://stjosepheppingnh.com/","Fr. David Gagnon"],
+  ["Providence Baptist Church","Epping","NH","Southern Baptist",15.5,"03042","410 Pleasant St, Epping, NH","https://www.pbcnh.com/",""],
+  ["Epping Community Church","Epping","NH","Non-denominational",15.5,"03042","4 Pleasant St., Epping, NH 03042","https://www.eppingcommunitychurch.org/worship/","Rev. Katie Barner"],
+  ["Bethany Church — Kittery Point Campus","Kittery","ME","",14.0,"03905","636 Haley Rd, Kittery Point, ME 03905","https://bethanychurch.com/kitterypoint","Dan Elliott"],
+  ["Faith Baptist Church","Kittery","ME","Independent Baptist",14.0,"03904","","http://www.faithbaptistkittery.org/","Justin Kauffman"],
+  ["First Christian Church of Kittery Point","Kittery","ME","",14.0,"03905","542 Haley Road, Kittery, ME 03905","http://www.kitterychurch.com/",""],
+  ["First Congregational Church of Kittery","Kittery","ME","United Church of Christ",14.0,"03905","23 Pepperrell Road, Kittery, ME 03905","https://www.kitterypointucc.org/","Rev. Patty Fox"],
+  ["St. Raphael Church","Kittery","ME","Catholic",14.0,"03904","6 Whipple Road, Kittery, ME 03904","http://pal-me.org/","Fr. Scott Mower"],
+  ["Second Christian Church of Kittery","Kittery","ME","United Church of Christ",14.0,"03904","33 Government Street, Kittery, ME 03904","http://www.2ccucc.org/","Rev. Brad Hirst"],
+  ["The Church at Spruce Creek","Kittery","ME","",14.0,"03904","5 Pettigrew Rd., Kittery, ME 03904","http://www.sprucecreekchurch.org/",""],
+  ["Cape Neddick Baptist Church","York","ME","Baptist",17.0,"03902","34 River Road, Cape Neddick, ME 03902","https://www.cape-neddick-baptist.org/",""],
+  ["First Parish Church","York","ME","",16.5,"03909","180 York Street, York, ME 03909","http://www.firstparishyork.net/",""],
+  ["St. George's Episcopal Church","York","ME","Episcopal",17.0,"03909","","http://www.stgeorgesyorkharbor.org/",""],
+  ["St. Peter's by the Sea Episcopal","York","ME","Episcopal",17.0,"03902","535 Shore Road, Cape Neddick, ME 03902","http://www.st-peters-by-the-sea.org/",""],
+  ["Trinity Church","York","ME","Episcopal",17.0,"03909","","https://trinityyorkharbor.com/",""],
+  ["Union Congregational Church","York","ME","Congregational",17.0,"03910","18 Church St., York Beach, ME 03910","https://ybcc.org/",""],
+  ["York Bible Church","York","ME","Baptist",16.5,"03909","61 York Street, York, ME 03909","http://www.yorkstreetbaptist.com/",""],
+  ["York-Ogunquit United Methodist Church","York","ME","United Methodist",16.5,"03909","","http://www.youmc.org/",""],
+  ["St. Christopher Church","York","ME","Catholic",16.5,"03909","4 Barrel Lane, York, ME 03909","http://pal-me.org/","Fr. Scott Mower"],
+  ["Star of the Sea Chapel","York","ME","Catholic",17.0,"03910","13 Church Street, York Beach, ME 03910","http://pal-me.org/","Fr. Scott Mower"],
+  ["Christian Life Church","Eliot","ME","Non-denominational",11.0,"03903","775 ME-236, Eliot, ME 03903","https://citlchurches.org/","Ron and Denise Satrape"],
+  ["Eliot Baptist Church","Eliot","ME","Baptist",11.0,"03903","912 Harold L Dow Hwy, Eliot, ME 03903","http://www.eliotbaptistchurch.com/",""],
+  ["Eliot United Methodist Church","Eliot","ME","United Methodist",11.0,"03903","238 Harold L Dow Hwy, Eliot, ME 03903","https://livingwaterumcme.org/","Steve Murray"],
+  ["First Congregational Church of Eliot","Eliot","ME","United Church of Christ",11.0,"03903","1361 State Rd, Eliot, ME 03903","https://www.eliotucc.org/",""],
+  ["The Bible Speaks","South Berwick","ME","",7.0,"03908","","http://www.southberwicktbs.org/",""],
+  ["First Baptist Church of South Berwick","South Berwick","ME","Baptist",7.0,"03908","130 Main Street, South Berwick, ME 03908","https://www.fbcsouthberwick.org/","Nuvia DiGhello"],
+  ["First Parish Federated Church","South Berwick","ME","Federated",7.0,"03908","150 Main St, South Berwick, ME 03908","http://www.fpfcme.org/",""],
+  ["South Berwick and Wells Christian Church","South Berwick","ME","",7.0,"03908","","http://southberwickandwellschristianchurch.org/",""],
+  ["Our Lady of the Angels Church","South Berwick","ME","Catholic",7.0,"03908","4 Angels Way, South Berwick, ME 03908","http://pal-me.org/","Fr. Scott Mower"]
+];
+EXTRA_CHURCHES.forEach(function(r, i){
+  var c = { id: 23 + i, name: r[0], town: r[1], state: r[2], denomination: r[3], distanceMi: r[4], zip: r[5] };
+  if (r[6]) c.address = r[6];
+  if (r[7]) { c.website = r[7]; c.websiteLabel = r[7].replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0]; }
+  if (r[8]) c.pastor = r[8];
+  CHURCHES.push(c);
+});
+
 /* weekday: Mon,Tue,Wed,Thu,Fri,Sat,Sun — the gathering's regular weekly day */
 var GATHERINGS = [
   { id: 1, churchId: 1, title: "Men's Sunrise Prayer", category: "Prayer", weekday: "Tue", timeLabel: "6:30 AM", sortMinutes: 390, address: "BeFree Church, Dover, NH", description: "Men from BeFree and a few other Dover churches start Tuesday in prayer before work. Coffee and donuts after \u2014 most guys are out the door by 7:15.", expect: "First time? Just walk in the side door by 6:25. No sign-up, no one will put you on the spot to pray out loud.", firstVisitFriendly: true, kidsWelcome: false, includesMeal: true, evening: false, featured: false },
@@ -557,7 +691,318 @@ var GATHERINGS = [
   { id: 25, churchId: 22, title: "Sunday Worship Service", category: "Service", weekday: "Sun", timeLabel: "8:30 AM", sortMinutes: 510, address: "Connect Community Church, 200 Chase Dr, Portsmouth, NH 03801", description: "Sunday morning worship service at Connect Community Church in Portsmouth, led by Pastor Chad Lynn.", expect: "All are welcome at 200 Chase Dr, Portsmouth.", firstVisitFriendly: true, kidsWelcome: false, includesMeal: false, evening: false, featured: false },
   { id: 26, churchId: 22, title: "Sunday Worship Service", category: "Service", weekday: "Sun", timeLabel: "11:00 AM", sortMinutes: 660, address: "Connect Community Church, 200 Chase Dr, Portsmouth, NH 03801", description: "Sunday late-morning worship service at Connect Community Church in Portsmouth, led by Pastor Chad Lynn.", expect: "All are welcome at 200 Chase Dr, Portsmouth.", firstVisitFriendly: true, kidsWelcome: false, includesMeal: false, evening: false, featured: false }
 ];
-GATHERINGS.forEach(function(g){ var c = churchById(g.churchId); g.churchName = c.name; g.town = c.town; g.denomination = c.denomination; g.distanceMi = c.distanceMi; g.zip = c.zip; });
+/* Seacoast sweep additions (Dec 5, 2026): weekly gatherings verified on each
+   church's own website — for the 101 new churches and new weekly gatherings
+   at churches already listed. Only patterns with a clear day and start time
+   are included. Tuple: [churchId, title, category, weekday, timeLabel,
+   sortMinutes, kidsWelcome, includesMeal, description, addressOverride]. */
+var EXTRA_GATHERINGS = [
+  [23,"Great Vespers","Prayer","Sat","6:00 PM",1080,0,0,"Saturday evening Great Vespers at Annunciation Greek Orthodox Church.",""],
+  [23,"Orthros (Matins)","Prayer","Sun","8:45 AM",525,0,0,"Sunday morning Orthros (Matins) before the Divine Liturgy.",""],
+  [23,"Divine Liturgy","Service","Sun","10:00 AM",600,0,0,"Sunday Divine Liturgy at Annunciation Greek Orthodox Church in Dover.",""],
+  [25,"Sunday Service","Service","Sun","10:00 AM",600,0,0,"Sunday morning service at Hope Community Church in Dover.",""],
+  [26,"Sunday Morning Gathering","Service","Sun","10:00 AM",600,1,0,"New Frontiers Church's Sunday morning gathering in Dover. Bible2Art for children ages 5–11 runs on the 2nd and 4th Sundays.",""],
+  [27,"Sunday School","Bible Study","Sun","9:15 AM",555,1,0,"Sunday School at Pilgrim Presbyterian Church, during the school year.",""],
+  [27,"Morning Worship","Service","Sun","10:30 AM",630,0,0,"Sunday morning worship at Pilgrim Presbyterian Church in Dover.",""],
+  [27,"Evening Worship","Service","Sun","6:00 PM",1080,0,0,"Sunday evening worship at Pilgrim Presbyterian Church.",""],
+  [29,"Worship & Coffee Hour","Service","Sun","10:00 AM",600,0,0,"Sunday worship at St. Thomas' Episcopal Church, followed by coffee hour.",""],
+  [29,"Indonesian Christian Church","Service","Sun","1:00 PM",780,0,0,"Sunday afternoon service of the Indonesian Christian Church at St. Thomas'.",""],
+  [29,"Morning Prayer (Facebook Live)","Prayer","Mon","9:00 AM",540,0,0,"Morning Prayer streamed on Facebook Live — also on Wednesday and Friday mornings.",""],
+  [29,"Craft Group","Community","Mon","6:00 PM",1080,0,0,"Monday evening craft group, 6–8 PM at St. Thomas' Episcopal Church.",""],
+  [29,"Dover Friendly Kitchen","Community","Tue","5:00 PM",1020,0,1,"The Dover Friendly Kitchen serves a free meal at St. Thomas' on Tuesdays and Thursdays.",""],
+  [29,"Morning Prayer (Facebook Live)","Prayer","Wed","9:00 AM",540,0,0,"Morning Prayer streamed on Facebook Live — also on Monday and Friday mornings.",""],
+  [29,"Weekly Meditation","Prayer","Wed","7:00 PM",1140,0,0,"Wednesday evening meditation at St. Thomas' Episcopal Church.",""],
+  [29,"Chair Yoga","Community","Thu","11:15 AM",675,0,0,"Chair yoga at St. Thomas', Thursdays 11:15 AM–12:00 PM.",""],
+  [29,"Dover Friendly Kitchen","Community","Thu","5:00 PM",1020,0,1,"The Dover Friendly Kitchen serves a free meal at St. Thomas' on Tuesdays and Thursdays.",""],
+  [29,"AA — Dover Original","Recovery","Thu","7:00 PM",1140,0,0,"AA Dover Original meeting at St. Thomas' Episcopal Church.",""],
+  [29,"Morning Prayer (Facebook Live)","Prayer","Fri","9:00 AM",540,0,0,"Morning Prayer streamed on Facebook Live — also on Monday and Wednesday mornings.",""],
+  [30,"Sunday School","Bible Study","Sun","10:00 AM",600,1,0,"Sunday School at Community Baptist Church in Rochester.",""],
+  [30,"Morning Worship Service","Service","Sun","11:00 AM",660,0,0,"Sunday morning worship service at Community Baptist Church.",""],
+  [30,"Evening Service & Youth Group","Youth","Sun","6:00 PM",1080,1,0,"Sunday evening service and youth group at Community Baptist Church.",""],
+  [30,"Prayer Service","Prayer","Wed","6:30 PM",1110,0,0,"Wednesday evening prayer service at Community Baptist Church.",""],
+  [32,"Sunday Worship","Service","Sun","9:30 AM",570,0,0,"Sunday worship at First United Methodist Church of Rochester.",""],
+  [33,"Sabbath School","Bible Study","Sat","10:00 AM",600,0,0,"Saturday Sabbath School — group Bible study at Rochester SDA Church.",""],
+  [33,"Worship Service","Service","Sat","11:00 AM",660,0,1,"Saturday worship service, followed most Sabbaths by a plant-based potluck lunch.",""],
+  [34,"Confession","Prayer","Sat","3:00 PM",900,0,0,"Confession at St. Mary Church on Saturday afternoons.",""],
+  [34,"Weekend Mass","Service","Sat","4:00 PM",960,0,0,"Saturday vigil Mass at St. Mary Church, Rochester.",""],
+  [34,"Mass","Service","Sun","7:15 AM",435,0,0,"Sunday early Mass at St. Mary Church, Rochester.",""],
+  [34,"Mass","Service","Sun","11:30 AM",690,0,0,"Sunday Mass at St. Mary Church, Rochester.",""],
+  [34,"Mass in Spanish","Service","Sun","2:00 PM",840,0,0,"Sunday Mass in Spanish at St. Mary Church, Rochester.",""],
+  [34,"Weekday Mass","Service","Mon","8:00 AM",480,0,0,"Weekday Mass at St. Mary Church — also on Tuesday and Thursday mornings.",""],
+  [34,"Weekday Mass","Service","Tue","8:00 AM",480,0,0,"Weekday Mass at St. Mary Church, Rochester.",""],
+  [34,"Weekday Mass","Service","Wed","5:00 PM",1020,0,0,"Wednesday evening weekday Mass at St. Mary Church, Rochester.",""],
+  [34,"Weekday Mass","Service","Thu","8:00 AM",480,0,0,"Weekday Mass at St. Mary Church, Rochester.",""],
+  [35,"Morning Prayer & Eucharist","Service","Wed","12:00 PM",720,0,0,"Midweek Morning Prayer and Eucharist at Trinity Anglican Church.",""],
+  [35,"Sunday Service","Service","Sun","8:00 AM",480,0,0,"Sunday early service at Trinity Anglican Church in Rochester.",""],
+  [35,"Sunday Service","Service","Sun","10:30 AM",630,0,0,"Sunday service at Trinity Anglican Church in Rochester.",""],
+  [36,"Worship Gathering","Service","Sun","10:00 AM",600,0,0,"Sunday worship gathering at BeFree Community Church in Somersworth.",""],
+  [39,"Sunday Celebration","Service","Sun","10:00 AM",600,0,0,"Sunday celebration worship service at New Life Community in Somersworth.",""],
+  [40,"Mass at St. Martin Church","Service","Sat","4:00 PM",960,0,0,"Saturday Mass at St. Martin Church, part of St. Ignatius of Loyola Parish.","St. Martin Church, Somersworth, NH"],
+  [40,"Mass at Holy Trinity Church","Service","Sun","7:00 AM",420,0,0,"Sunday early Mass at Holy Trinity Church, part of St. Ignatius of Loyola Parish.","Holy Trinity Church, Somersworth, NH"],
+  [40,"Mass at St. Martin Church","Service","Sun","9:00 AM",540,0,0,"Sunday Mass at St. Martin Church in Somersworth.","St. Martin Church, Somersworth, NH"],
+  [40,"Mass at St. Mary Church","Service","Sun","11:00 AM",660,0,0,"Sunday Mass at St. Mary Church, part of St. Ignatius of Loyola Parish.","St. Mary Church, Somersworth, NH"],
+  [40,"Mass at St. Martin Church","Service","Mon","8:15 AM",495,0,0,"Weekday Mass at St. Martin Church — also on Tuesday and Wednesday mornings.","St. Martin Church, Somersworth, NH"],
+  [40,"Mass at St. Martin Church","Service","Tue","8:15 AM",495,0,0,"Weekday Mass at St. Martin Church in Somersworth.","St. Martin Church, Somersworth, NH"],
+  [40,"Mass at St. Martin Church","Service","Wed","8:15 AM",495,0,0,"Weekday Mass at St. Martin Church in Somersworth.","St. Martin Church, Somersworth, NH"],
+  [40,"Mass at St. Martin Church","Service","Wed","6:15 PM",1095,0,0,"Wednesday evening Mass at St. Martin Church in Somersworth.","St. Martin Church, Somersworth, NH"],
+  [40,"Mass at St. Mary Church","Service","Thu","8:15 AM",495,0,0,"Thursday Mass at St. Mary Church, part of St. Ignatius of Loyola Parish.","St. Mary Church, Somersworth, NH"],
+  [43,"Mass","Service","Sun","11:00 AM",660,0,0,"Sunday Mass at St. Mary Church in Rollinsford.",""],
+  [43,"Mass","Service","Thu","8:15 AM",495,0,0,"Thursday Mass at St. Mary Church in Rollinsford.",""],
+  [44,"Discipleship Classes","Bible Study","Sun","9:30 AM",570,1,0,"Discipleship classes for all ages at First Baptist Church of Farmington.",""],
+  [44,"Worship Service","Service","Sun","10:30 AM",630,0,0,"Sunday worship at First Baptist Church of Farmington.",""],
+  [46,"Mass","Service","Sun","9:15 AM",555,0,0,"Sunday Mass at St. Peter Church in Farmington.",""],
+  [47,"Sunday Worship","Service","Sun","9:30 AM",570,0,0,"Sunday worship — Christ Episcopal Church is worshipping at Holy Trinity Lutheran Church in Newington while its own site is under construction.","Holy Trinity Evangelical Lutheran Church, 22 Fox Run Road, Newington, NH"],
+  [47,"Bible Study (Zoom)","Bible Study","Tue","10:00 AM",600,0,0,"Weekly Bible study on Zoom with Christ Episcopal Church.",""],
+  [47,"Compline (Zoom)","Prayer","Tue","9:00 PM",1260,0,0,"Weekly Compline (night prayer) on Zoom with Christ Episcopal Church.",""],
+  [48,"Worship Service","Service","Sun","10:00 AM",600,0,0,"Sunday worship at South Church in Portsmouth, in person and live-streamed.",""],
+  [48,"Court Street Yoga","Community","Mon","6:30 AM",390,0,0,"Early-morning Court Street Yoga at South Church — also Wednesday and Friday.",""],
+  [48,"Restorative Yoga","Community","Tue","5:30 PM",1050,0,0,"Tuesday evening restorative yoga at South Church.",""],
+  [48,"Court Street Yoga","Community","Wed","6:30 AM",390,0,0,"Early-morning Court Street Yoga at South Church.",""],
+  [48,"Court Street Yoga","Community","Fri","6:30 AM",390,0,0,"Early-morning Court Street Yoga at South Church.",""],
+  [49,"Sunday Worship","Service","Sun","10:00 AM",600,0,0,"Sunday worship at First United Methodist Church of Portsmouth, in person and on the church's Facebook page.",""],
+  [51,"Sunday Gathering","Service","Sun","10:00 AM",600,0,0,"Sunday morning gathering to worship at Redemption Hill Church in Portsmouth.",""],
+  [52,"Rite I Service","Service","Sun","8:00 AM",480,0,0,"Sunday Rite I service, in person at St. John's Episcopal Church.",""],
+  [52,"Rite II Service","Service","Sun","10:00 AM",600,0,0,"Sunday Rite II service, in person at St. John's Episcopal Church.",""],
+  [55,"Sunday Worship","Service","Sun","10:00 AM",600,0,0,"Sunday worship at the Community Congregational Church (UCC) of Greenland.",""],
+  [56,"Bible Study Hour","Bible Study","Sun","10:00 AM",600,0,0,"Sunday Bible Study Hour at Calvary Baptist Church of Exeter.",""],
+  [56,"Morning Worship Service","Service","Sun","11:00 AM",660,0,0,"Sunday morning worship at Calvary Baptist Church of Exeter.",""],
+  [56,"Afternoon Worship Service","Service","Sun","2:00 PM",840,0,0,"Sunday afternoon worship at Calvary Baptist Church of Exeter.",""],
+  [56,"Prayer Meeting (Virtual)","Prayer","Wed","7:00 PM",1140,0,0,"Wednesday prayer meeting, held virtually — email or call the church for the link.",""],
+  [57,"Sunday Worship","Service","Sun","10:00 AM",600,1,0,"Sunday worship at the Congregational Church in Exeter, with church school and nursery care during the service.",""],
+  [58,"Sunday Morning Worship","Service","Sun","10:30 AM",630,0,0,"Sunday morning worship at Exeter Presbyterian Church.",""],
+  [58,"Sunday Evening Worship","Service","Sun","5:00 PM",1020,0,0,"Sunday evening worship, 5:00–6:00 PM at Exeter Presbyterian Church.",""],
+  [58,"Women's Study","Women's Group","Tue","10:00 AM",600,0,0,"Tuesday morning women's study at Exeter Presbyterian Church.",""],
+  [58,"Women's Study","Women's Group","Tue","6:30 PM",1110,0,0,"Tuesday evening women's study at Exeter Presbyterian Church.",""],
+  [58,"Bible Survey Class","Bible Study","Wed","3:00 PM",900,0,0,"Wednesday afternoon Bible Survey Class at Exeter Presbyterian Church.",""],
+  [58,"Theology Class","Bible Study","Wed","4:00 PM",960,0,0,"Wednesday Theology Class at Exeter Presbyterian Church.",""],
+  [58,"GriefShare","Recovery","Wed","6:30 PM",1110,0,0,"GriefShare grief-support group at Exeter Presbyterian Church.",""],
+  [60,"Worship Service","Service","Sun","10:00 AM",600,0,0,"Sunday worship service at Riverside Church in Exeter.",""],
+  [62,"Sunday Service","Service","Sun","9:30 AM",570,0,0,"Sunday services at the First Unitarian Universalist Society of Exeter, in person or live on YouTube.",""],
+  [64,"Sunday Worship Service","Service","Sun","10:00 AM",600,0,0,"Sunday worship service at Faith Community Church in Hampton.",""],
+  [65,"Sunday Gathering","Service","Sun","10:30 AM",630,0,0,"Sunday gathering with singing, prayer, and a practical Bible message at First Baptist Church of Hampton.",""],
+  [66,"Worship Service","Service","Sun","10:00 AM",600,0,0,"Sunday worship at First Congregational Church of Hampton, with coffee hour after.",""],
+  [66,"Sunday School","Kids & Family","Sun","10:00 AM",600,1,0,"Sunday School during the worship service, mid-September through Memorial Day.",""],
+  [66,"Knitters' Club","Community","Mon","1:00 PM",780,0,0,"Knitters' Club at First Congregational Church of Hampton, Mondays 1–3 PM.",""],
+  [66,"Bible Study & Discussion","Bible Study","Thu","11:30 AM",690,0,0,"Thursday Bible study and discussion, 11:30 AM–12:30 PM.",""],
+  [67,"Sunday Worship","Service","Sun","10:00 AM",600,0,0,"Sunday worship in the sanctuary at Hampton United Methodist Church.",""],
+  [68,"Sunday School","Bible Study","Sun","9:30 AM",570,1,0,"Sunday School at New England Shores Baptist Church in Hampton.",""],
+  [68,"Sunday Worship","Service","Sun","10:30 AM",630,0,0,"Sunday worship at New England Shores Baptist Church.",""],
+  [68,"Sunday Discipleship Hour","Bible Study","Sun","1:15 PM",795,0,0,"Sunday Discipleship / Practical Christian Training Hour at New England Shores Baptist Church.",""],
+  [68,"Wednesday Night Bible Study","Bible Study","Wed","6:30 PM",1110,0,0,"Wednesday night Bible study at New England Shores Baptist Church.",""],
+  [69,"Reconciliation","Prayer","Sat","3:00 PM",900,0,0,"Reconciliation (confession) at Our Lady of the Miraculous Medal, Saturdays 3:00–3:30 PM.",""],
+  [69,"Mass","Service","Sat","4:00 PM",960,0,0,"Saturday vigil Mass at Our Lady of the Miraculous Medal Parish.",""],
+  [69,"Mass","Service","Sun","7:30 AM",450,0,0,"Sunday early Mass at Our Lady of the Miraculous Medal Parish.",""],
+  [69,"Mass","Service","Sun","9:00 AM",540,0,0,"Sunday Mass at Our Lady of the Miraculous Medal Parish.",""],
+  [69,"Mass","Service","Sun","10:30 AM",630,0,0,"Sunday Mass at Our Lady of the Miraculous Medal Parish.",""],
+  [69,"Mass","Service","Sun","7:00 PM",1140,0,0,"Sunday evening Mass at Our Lady of the Miraculous Medal Parish.",""],
+  [69,"Mass","Service","Mon","6:45 AM",405,0,0,"Monday early Mass at Our Lady of the Miraculous Medal Parish.",""],
+  [69,"Mass","Service","Mon","9:00 AM",540,0,0,"Monday Mass at Our Lady of the Miraculous Medal Parish.",""],
+  [69,"Mass","Service","Wed","9:00 AM",540,0,0,"Wednesday Mass at Our Lady of the Miraculous Medal Parish.",""],
+  [69,"Mass","Service","Fri","6:45 AM",405,0,0,"Friday early Mass at Our Lady of the Miraculous Medal Parish.",""],
+  [71,"Holy Communion","Service","Sun","9:30 AM",570,0,0,"Sunday Holy Communion — a sung service for all ages at Trinity Episcopal Church, Hampton.",""],
+  [71,"Prayer During the Day","Prayer","Wed","1:00 PM",780,0,0,"A simple Wednesday service of scripture, silence, and prayer at Trinity Episcopal Church.",""],
+  [71,"Simple Communion","Service","Wed","5:00 PM",1020,0,0,"A simple said communion service followed by a peace walk, Wednesdays at Trinity Episcopal Church.",""],
+  [72,"Sunday Worship","Service","Sun","10:00 AM",600,0,0,"Sunday worship at the United Church of Christ, North Hampton — in the sanctuary and streamed live.",""],
+  [73,"Worship Service","Service","Sun","9:00 AM",540,0,0,"Sunday worship at First Baptist Church of Hampton Falls (fall, winter, and spring schedule).",""],
+  [73,"Sunday School","Kids & Family","Sun","9:00 AM",540,1,0,"Sunday School classes for children, youth, and adults at First Baptist Church of Hampton Falls.",""],
+  [73,"Worship Service","Service","Sun","10:30 AM",630,0,0,"Sunday worship at First Baptist Church of Hampton Falls (fall, winter, and spring schedule).",""],
+  [73,"Men's Theology Breakfast","Men's Group","Thu","6:30 AM",390,0,1,"Men's Theology Break-fast, Thursdays 6:30–7:30 AM at First Baptist Church of Hampton Falls.",""],
+  [75,"Sunday Service","Service","Sun","10:00 AM",600,0,0,"Sunday service at Brook of Hope in Seabrook.",""],
+  [75,"Wednesday Gathering","Community","Wed","6:30 PM",1110,0,0,"Wednesday evening gathering at Brook of Hope in Seabrook.",""],
+  [76,"Sunday Morning Worship","Service","Sun","11:00 AM",660,0,0,"Sunday morning worship service at Still Waters Church in Seabrook.",""],
+  [76,"Wednesday Night Bible Study","Bible Study","Wed","6:00 PM",1080,0,0,"Wednesday night Bible study at Still Waters Church.",""],
+  [77,"Reconciliation","Prayer","Sat","4:00 PM",960,0,0,"Reconciliation at St. Elizabeth of Hungary Mission Church, Saturdays 4:00–4:30 PM.",""],
+  [77,"Mass","Service","Sat","5:00 PM",1020,0,0,"Saturday Mass at St. Elizabeth of Hungary Mission Church in Seabrook.",""],
+  [77,"Mass","Service","Sun","10:00 AM",600,0,0,"Sunday Mass at St. Elizabeth of Hungary Mission Church in Seabrook.",""],
+  [78,"Sunday Worship","Service","Sun","11:00 AM",660,0,0,"Sunday worship in the sanctuary at Trinity United Church in Seabrook.",""],
+  [78,"Bible Study","Bible Study","Thu","1:00 PM",780,0,0,"Weekly Bible study in the parish hall at Trinity United Church.",""],
+  [79,"Sunday School","Bible Study","Sun","10:00 AM",600,1,0,"Sunday School at Cornerstone Baptist Church in Stratham.",""],
+  [79,"Morning Worship","Service","Sun","11:00 AM",660,0,0,"Sunday morning worship at Cornerstone Baptist Church.",""],
+  [79,"Evening Service","Service","Sun","6:00 PM",1080,0,0,"Sunday evening service at Cornerstone Baptist Church.",""],
+  [79,"Evening Service","Service","Wed","6:00 PM",1080,0,0,"Wednesday evening service at Cornerstone Baptist Church.",""],
+  [80,"Sunday School","Bible Study","Sun","9:15 AM",555,1,0,"Sunday School at New Life Baptist Church in Stratham (the church's site also lists a 9:30 AM time).",""],
+  [80,"Worship Service","Service","Sun","10:15 AM",615,0,0,"Sunday worship at New Life Baptist Church (the church's site also lists a 10:30 AM time).",""],
+  [81,"Sunday Worship","Service","Sun","10:00 AM",600,0,0,"Sunday worship at Stratham Community Church.",""],
+  [82,"Worship Service","Service","Sun","10:30 AM",630,1,0,"Sunday worship at Great Bay Anglican Church, followed by coffee and pastries, with GBA Kids during the service.",""],
+  [83,"Worship","Service","Sun","8:00 AM",480,0,0,"Sunday morning worship at St. George's Episcopal Church in Durham, in person or online.",""],
+  [83,"Worship","Service","Sun","10:00 AM",600,0,0,"Sunday morning worship at St. George's Episcopal Church in Durham, in person or online.",""],
+  [84,"Reconciliation","Prayer","Sat","4:00 PM",960,0,0,"Reconciliation at St. Thomas More, Saturdays 4:00–4:30 PM or by appointment.",""],
+  [84,"Saturday Vigil Mass","Service","Sat","5:00 PM",1020,0,0,"Saturday vigil Mass at the Church of St. Thomas More in Durham.",""],
+  [84,"Mass","Service","Sun","9:00 AM",540,0,0,"Sunday Mass at St. Thomas More in Durham.",""],
+  [84,"Mass","Service","Sun","11:15 AM",675,0,0,"Sunday Mass at St. Thomas More in Durham.",""],
+  [84,"UNH Mass","Service","Sun","5:00 PM",1020,0,0,"Sunday evening Mass at St. Thomas More, the parish's UNH Mass.",""],
+  [84,"Weekday Mass","Service","Mon","12:10 PM",730,0,0,"Weekday Mass at St. Thomas More — also on Tuesday and Wednesday.",""],
+  [84,"OCIA","Community","Mon","7:00 PM",1140,0,0,"OCIA for those exploring the Catholic faith, Mondays at the St. Thomas More Student Center.",""],
+  [84,"Weekday Mass","Service","Tue","12:10 PM",730,0,0,"Weekday Mass at St. Thomas More in Durham.",""],
+  [84,"Men's Group","Men's Group","Tue","7:00 PM",1140,0,0,"Men's Group at the St. Thomas More Student Center, Tuesdays at 7 PM.",""],
+  [84,"Women's Group","Women's Group","Tue","7:00 PM",1140,0,0,"Women's Group at the St. Thomas More Student Center, Tuesdays at 7 PM.",""],
+  [84,"Weekday Mass","Service","Wed","12:10 PM",730,0,0,"Weekday Mass at St. Thomas More in Durham.",""],
+  [84,"Food Pantry","Community","Thu","4:00 PM",960,0,0,"Food pantry at St. Thomas More, Thursdays 4–6 PM.",""],
+  [84,"Adoration","Prayer","Fri","7:00 PM",1140,0,0,"Friday evening Adoration at St. Thomas More.",""],
+  [85,"Sunday Service","Service","Sun","10:00 AM",600,0,0,"Sunday services at Newmarket Community Church, in the sanctuary or on YouTube.",""],
+  [86,"Mass","Service","Sat","4:00 PM",960,0,0,"Saturday Mass at St. Mary Church in Newmarket.",""],
+  [86,"Mass","Service","Sun","9:30 AM",570,0,0,"Sunday Mass at St. Mary Church in Newmarket.",""],
+  [86,"Daily Mass","Service","Mon","7:00 AM",420,0,0,"Daily Mass at St. Mary Church, Newmarket — also on Tuesday and Thursday.",""],
+  [86,"Daily Mass","Service","Tue","7:00 AM",420,0,0,"Daily Mass at St. Mary Church, Newmarket.",""],
+  [86,"Daily Mass","Service","Thu","7:00 AM",420,0,0,"Daily Mass at St. Mary Church, Newmarket.",""],
+  [88,"Sunday Worship","Service","Sun","10:00 AM",600,0,0,"Sunday morning worship at Madbury Church, 10 to 11 AM.",""],
+  [88,"Choir Rehearsal","Community","Wed","7:00 PM",1140,0,0,"Wednesday evening choir rehearsals at Madbury Church.",""],
+  [89,"Sunday Service","Service","Sun","10:00 AM",600,0,0,"Sunday service at Journey Church in Barrington.",""],
+  [90,"Sunday Service","Service","Sun","10:00 AM",600,0,0,"Sunday service at First Congregational Church of Barrington.",""],
+  [91,"Student Study","Youth","Sun","9:00 AM",540,1,0,"Sunday morning student study at BeFree Community Church in Barrington.",""],
+  [91,"Worship Gathering","Service","Sun","10:00 AM",600,0,0,"Sunday worship gathering at BeFree Community Church in Barrington.",""],
+  [91,"Youth Group","Youth","Sun","6:00 PM",1080,1,0,"Sunday evening youth group at BeFree Community Church in Barrington.",""],
+  [91,"BeFree MomCo Meetup","Women's Group","Wed","9:00 AM",540,1,0,"MomCo meetup for moms at BeFree Barrington, Wednesday mornings.",""],
+  [94,"Free Breakfast","Community","Sun","8:15 AM",495,0,1,"Free Sunday breakfast at Epping Bible Church.",""],
+  [94,"Bible Emphasis Groups","Bible Study","Sun","9:00 AM",540,0,0,"Bible Emphasis Groups for all ages, Sundays at 9 AM at Epping Bible Church.",""],
+  [94,"AWANA","Kids & Family","Sun","9:00 AM",540,1,0,"AWANA program for children ages 4 through grade 6, running until 11:15 AM.",""],
+  [94,"Sunday Worship","Service","Sun","10:00 AM",600,0,0,"Sunday morning worship at Epping Bible Church.",""],
+  [95,"Confessions","Prayer","Sat","2:30 PM",870,0,0,"Confessions at St. Joseph Parish in Epping, Saturdays 2:30–3:30 PM.",""],
+  [95,"Weekend Mass (Vigil)","Service","Sat","4:00 PM",960,0,0,"Saturday vigil Mass at St. Joseph Parish in Epping.",""],
+  [95,"Weekend Mass","Service","Sun","8:00 AM",480,0,0,"Sunday Mass at St. Joseph Parish in Epping.",""],
+  [95,"Weekend Mass","Service","Sun","10:00 AM",600,0,0,"Sunday Mass at St. Joseph Parish in Epping.",""],
+  [95,"Weekday Mass","Service","Mon","8:30 AM",510,0,0,"Weekday Mass at St. Joseph Parish in Epping.",""],
+  [95,"Confessions","Prayer","Wed","5:45 PM",1065,0,0,"Confessions at St. Joseph Parish, Wednesdays 5:45–6:45 PM.",""],
+  [95,"Weekday Mass","Service","Wed","7:00 PM",1140,0,0,"Wednesday evening Mass at St. Joseph Parish in Epping.",""],
+  [95,"Weekday Mass","Service","Thu","8:30 AM",510,0,0,"Weekday Mass at St. Joseph Parish in Epping.",""],
+  [95,"Weekday Mass","Service","Fri","8:30 AM",510,0,0,"Weekday Mass at St. Joseph Parish in Epping.",""],
+  [96,"Sunday Service","Service","Sun","10:30 AM",630,0,0,"Sunday services at Providence Baptist Church in Epping.",""],
+  [97,"Sunday Service","Service","Sun","9:30 AM",570,0,0,"Sunday service at Epping Community Church.",""],
+  [97,"Kids Church","Kids & Family","Sun","9:45 AM",585,1,0,"Kids Church during the Sunday service at Epping Community Church.",""],
+  [98,"Sunday Service","Service","Sun","9:00 AM",540,0,0,"Sunday service at Bethany Church's Kittery Point campus.",""],
+  [99,"Bible Study — Eschatology","Bible Study","Sun","9:30 AM",570,0,0,"Sunday morning study of Eschatology at Faith Baptist Church in Kittery.",""],
+  [99,"Bible Study — Revelation","Bible Study","Sun","6:00 PM",1080,0,0,"Sunday evening study of the Book of Revelation at Faith Baptist Church.",""],
+  [100,"Adult Sunday School","Bible Study","Sun","9:00 AM",540,0,0,"Adult Sunday School at First Christian Church of Kittery Point.",""],
+  [100,"Sunday Church Service","Service","Sun","10:00 AM",600,0,0,"Sunday church service at First Christian Church of Kittery Point.",""],
+  [100,"Children's Sunday School","Kids & Family","Sun","10:00 AM",600,1,0,"Children's Sunday School during the Sunday service in Kittery Point.",""],
+  [101,"Service — Shorter Format","Service","Sun","8:00 AM",480,0,0,"Sunday early service in a shorter format at First Congregational Church of Kittery.",""],
+  [101,"Sunday Service","Service","Sun","10:00 AM",600,1,0,"Full Sunday service with Sunday School for kids at First Congregational Church of Kittery.",""],
+  [102,"Mass","Service","Sun","9:00 AM",540,0,0,"Sunday Mass at St. Raphael Church in Kittery.",""],
+  [102,"Weekday Mass","Service","Mon","9:00 AM",540,0,0,"Weekday Mass at St. Raphael Church, followed by the Divine Mercy Chaplet.",""],
+  [102,"Weekday Mass","Service","Wed","9:00 AM",540,0,0,"Weekday Mass at St. Raphael Church, followed by Adoration.",""],
+  [102,"Weekday Mass","Service","Thu","9:00 AM",540,0,0,"Weekday Mass at St. Raphael Church in Kittery.",""],
+  [102,"Weekday Mass","Service","Fri","9:00 AM",540,0,0,"Weekday Mass at St. Raphael Church, followed by the Rosary.",""],
+  [103,"Sunday Worship","Service","Sun","10:00 AM",600,0,0,"Sunday worship at Second Christian Church of Kittery, in person and on Facebook Live.",""],
+  [104,"Sunday School","Bible Study","Sun","9:00 AM",540,1,0,"Sunday School at The Church at Spruce Creek, September through June.",""],
+  [104,"Sunday Worship","Service","Sun","10:15 AM",615,0,0,"Sunday worship at The Church at Spruce Creek, September through June (summer worship is at 9:30 AM).",""],
+  [105,"Sunday Service","Service","Sun","9:30 AM",570,0,0,"Sunday service, 9:30–10:30 AM, at Cape Neddick Baptist Church.",""],
+  [106,"Fit for Life: Shake It Up","Community","Mon","8:00 AM",480,0,0,"Adult fitness class in the Fellowship Hall at First Parish Church, York.",""],
+  [106,"Fit for Life: Yoga","Community","Tue","8:30 AM",510,0,0,"Fit for Life yoga at First Parish Church, York.",""],
+  [106,"Wednesday Bible Study","Bible Study","Wed","9:30 AM",570,0,0,"Wednesday Bible study, September–May, via Zoom or in the Fellowship Hall lounge at First Parish Church, York.",""],
+  [106,"Fit for Life: Zumba","Community","Thu","8:00 AM",480,0,0,"Fit for Life Zumba at First Parish Church, York.",""],
+  [106,"Fit for Life: Aerobics","Community","Fri","8:00 AM",480,0,0,"Fit for Life aerobics at First Parish Church, York.",""],
+  [106,"Sunday Worship","Service","Sun","10:00 AM",600,1,0,"Sunday worship at First Parish Church, York, with Sunday School for preschool through 8th grade during the service.",""],
+  [107,"Monday Bible Study","Bible Study","Mon","1:00 PM",780,0,0,"Monday Bible study, 1:00–2:30 PM, at St. George's Episcopal Church in York.",""],
+  [107,"Knitting Group","Community","Wed","5:30 PM",1050,0,0,"Wednesday knitting group, 5:30–7:00 PM, at St. George's Episcopal Church in York.",""],
+  [107,"Simple Eucharist & Healing Prayer","Prayer","Thu","10:00 AM",600,0,0,"Thursday Simple Eucharist and healing prayer, 10:00–11:00 AM, at St. George's in York.",""],
+  [107,"Sunday Worship","Service","Sun","10:00 AM",600,0,0,"Sunday worship at St. George's Episcopal Church in York.",""],
+  [110,"Worship Service","Service","Sun","10:15 AM",615,0,0,"Sunday worship year-round, in person and online via Zoom, at Union Congregational Church in York Beach.",""],
+  [111,"Sunday Worship","Service","Sun","9:30 AM",570,0,0,"Sunday worship at York Bible Church (York Street Baptist Church).",""],
+  [112,"Sunday Worship","Service","Sun","9:00 AM",540,0,0,"Sunday worship at York-Ogunquit United Methodist Church.",""],
+  [113,"Mass","Service","Sat","4:00 PM",960,0,0,"Saturday Mass at St. Christopher Church in York.",""],
+  [113,"Mass","Service","Sun","7:30 AM",450,0,0,"Sunday early Mass at St. Christopher Church in York.",""],
+  [113,"Mass","Service","Sun","11:00 AM",660,0,0,"Sunday Mass at St. Christopher Church in York.",""],
+  [115,"Sunday Service","Service","Sun","9:00 AM",540,0,0,"Sunday service at Christian Life Church in Eliot.",""],
+  [115,"Sunday Service","Service","Sun","11:00 AM",660,0,0,"Sunday service at Christian Life Church in Eliot.",""],
+  [115,"EDGE Youth Group","Youth","Sun","5:45 PM",1065,1,0,"EDGE Youth Group, Sundays 5:45–8:00 PM in the Youth Building at Christian Life Church.",""],
+  [116,"Worship Service","Service","Sun","9:00 AM",540,1,0,"Sunday worship at Eliot Baptist Church, with nursery and EBC Kids Sunday School.",""],
+  [116,"Worship Service","Service","Sun","10:45 AM",645,1,0,"Sunday worship at Eliot Baptist Church, with nursery, EBC Kids Children's Church, and adult Sunday school.",""],
+  [116,"Jr. & Sr. High Bible Study","Youth","Wed","6:00 PM",1080,1,0,"Wednesday Bible study for junior and senior high students at Eliot Baptist Church.",""],
+  [116,"Women's Bible Study","Women's Group","Wed","6:00 PM",1080,0,0,"Wednesday women's Bible study at Eliot Baptist Church.",""],
+  [116,"Men's Bible Study","Men's Group","Wed","6:00 PM",1080,0,0,"Wednesday men's Bible study at Eliot Baptist Church.",""],
+  [116,"Adult Choir Practice","Community","Wed","7:15 PM",1155,0,0,"Wednesday adult choir practice at Eliot Baptist Church.",""],
+  [117,"Sunday Worship","Service","Sun","10:30 AM",630,0,0,"Sunday worship at Eliot United Methodist Church (Living Water UMC).",""],
+  [118,"Sunday Morning Worship","Service","Sun","10:00 AM",600,0,0,"Sunday morning worship at First Congregational Church of Eliot, in person and online on Zoom.",""],
+  [119,"Sunday Service","Service","Sun","10:00 AM",600,0,0,"Sunday service and livestream at The Bible Speaks in South Berwick.",""],
+  [119,"Wednesday Service","Service","Wed","6:30 PM",1110,0,0,"Wednesday evening service and livestream at The Bible Speaks.",""],
+  [120,"Adult Sunday School","Bible Study","Sun","9:30 AM",570,0,0,"Adult Sunday School at First Baptist Church of South Berwick, fall through spring.",""],
+  [120,"Sunday Morning Worship","Service","Sun","10:30 AM",630,0,0,"Sunday morning worship service at First Baptist Church of South Berwick.",""],
+  [120,"GriefShare","Recovery","Wed","10:00 AM",600,0,0,"GriefShare at First Baptist Church of South Berwick, Wednesdays 10:00–11:30 AM (fall session).",""],
+  [121,"Sunday Worship","Service","Sun","10:00 AM",600,0,0,"Sunday worship at First Parish Federated Church in South Berwick, in person and online.",""],
+  [122,"Sunday Morning Worship","Service","Sun","11:00 AM",660,0,0,"Sunday morning worship at South Berwick and Wells Christian Church.",""],
+  [122,"Prayer Meeting (Zoom)","Prayer","Wed","7:00 PM",1140,0,0,"Wednesday evening Bible study and prayer meeting on Zoom.",""],
+  [123,"Mass","Service","Sat","4:00 PM",960,0,0,"Saturday Mass at Our Lady of the Angels Church, preceded by the Rosary at 3:30 PM.",""],
+  [123,"Mass","Service","Sun","9:30 AM",570,0,0,"Sunday Mass at Our Lady of the Angels Church in South Berwick.",""],
+  [1,"Equip Bible Study","Women's Group","Fri","9:30 AM",570,1,0,"Equip Bible Study — a ladies' group meeting Fridays 9:30–11:15 AM, September to May, in the conference room upstairs at BeFree, with childcare provided.",""],
+  [4,"Equip Class","Bible Study","Sun","9:00 AM",540,0,0,"Sunday Equip Class at Dover Baptist Church, ahead of the 10:30 AM worship gathering.",""],
+  [4,"Prayer and Praise Service","Prayer","Sun","5:00 PM",1020,0,0,"Sunday evening Prayer and Praise Service at Dover Baptist Church.",""],
+  [5,"Sunday Worship Service","Service","Sun","9:30 AM",570,0,0,"Sunday worship at St. John's United Methodist Church, 9:30–10:30 AM, with fellowship time immediately following.",""],
+  [8,"Sunday Service","Service","Sun","9:00 AM",540,1,0,"Sunday service at Durham Evangelical Church, with Kids Church (birth–5th grade) offered.",""],
+  [8,"Sunday Service","Service","Sun","10:45 AM",645,1,0,"Sunday service at Durham Evangelical Church, with Kids Church (birth–5th grade) offered.",""],
+  [8,"Men's Bible Study","Men's Group","Tue","6:30 AM",390,0,0,"Tuesday morning Men's Bible Study, 6:30–7:30 AM in the Community Room at Durham Evangelical Church.",""],
+  [8,"Men's Bible Study","Men's Group","Tue","6:30 PM",1110,0,0,"Tuesday night Men's Bible Study, 6:30–8:00 PM in the Community Room at Durham Evangelical Church.",""],
+  [11,"Mass","Service","Sat","4:00 PM",960,0,0,"Saturday Mass at Corpus Christi Parish in Portsmouth.",""],
+  [11,"Mass","Service","Sun","8:30 AM",510,0,0,"Sunday Mass at Corpus Christi Parish in Portsmouth.",""],
+  [11,"Mass","Service","Sun","10:30 AM",630,0,0,"Sunday Mass at Corpus Christi Parish in Portsmouth.",""],
+  [11,"Mass","Service","Sun","4:30 PM",990,0,0,"Sunday afternoon Mass at Corpus Christi Parish in Portsmouth.",""],
+  [11,"Daily Mass","Service","Mon","8:00 AM",480,0,0,"Daily Mass at Corpus Christi Parish, Monday through Saturday at 8:00 AM.",""],
+  [11,"Daily Mass","Service","Tue","8:00 AM",480,0,0,"Daily Mass at Corpus Christi Parish.",""],
+  [11,"Daily Mass","Service","Wed","8:00 AM",480,0,0,"Daily Mass at Corpus Christi Parish.",""],
+  [11,"Adoration","Prayer","Wed","8:30 AM",510,0,0,"Adoration at Corpus Christi Parish, Wednesdays 8:30 AM–6:00 PM.",""],
+  [11,"Daily Mass","Service","Thu","8:00 AM",480,0,0,"Daily Mass at Corpus Christi Parish.",""],
+  [11,"Daily Mass","Service","Fri","8:00 AM",480,0,0,"Daily Mass at Corpus Christi Parish.",""],
+  [11,"Daily Mass","Service","Sat","8:00 AM",480,0,0,"Daily Mass at Corpus Christi Parish.",""],
+  [11,"Young Adult Weekly Scripture Study","Bible Study","Mon","7:00 PM",1140,0,0,"Young adults look back and take a closer look at the preceding Sunday's Scripture readings, Mondays at 7 PM.","JP II Center, 845 Woodbury Ave, Portsmouth, NH"],
+  [12,"Mass at St. Mary Church","Service","Sat","4:00 PM",960,0,0,"Saturday Mass at St. Mary Church, part of the Parish of the Assumption in Dover.","St. Mary Church, Dover, NH"],
+  [12,"Confessions at St. Mary Church","Prayer","Sat","2:30 PM",870,0,0,"Confessions at St. Mary Church, Saturdays 2:30–3:30 PM.","St. Mary Church, Dover, NH"],
+  [12,"Mass at St. Joseph Church","Service","Sun","7:00 AM",420,0,0,"Sunday early Mass at St. Joseph Church, part of the Parish of the Assumption.","St. Joseph Church, Dover, NH"],
+  [12,"Mass at St. Mary Church","Service","Sun","9:00 AM",540,0,0,"Sunday Mass at St. Mary Church in Dover.","St. Mary Church, Dover, NH"],
+  [12,"Mass at St. Mary Church","Service","Sun","11:00 AM",660,0,0,"Sunday Mass at St. Mary Church in Dover.","St. Mary Church, Dover, NH"],
+  [12,"Mass at St. Joseph Church","Service","Sun","5:00 PM",1020,0,0,"Sunday evening Mass at St. Joseph Church in Dover.","St. Joseph Church, Dover, NH"],
+  [12,"Daily Mass at St. Joseph Church","Service","Mon","8:00 AM",480,0,0,"Daily Mass at St. Joseph Church, Monday through Friday at 8:00 AM.","St. Joseph Church, Dover, NH"],
+  [12,"Daily Mass at St. Joseph Church","Service","Tue","8:00 AM",480,0,0,"Daily Mass at St. Joseph Church in Dover.","St. Joseph Church, Dover, NH"],
+  [12,"Daily Mass at St. Joseph Church","Service","Wed","8:00 AM",480,0,0,"Daily Mass at St. Joseph Church in Dover.","St. Joseph Church, Dover, NH"],
+  [12,"Daily Mass at St. Joseph Church","Service","Thu","8:00 AM",480,0,0,"Daily Mass at St. Joseph Church in Dover.","St. Joseph Church, Dover, NH"],
+  [12,"Daily Mass at St. Joseph Church","Service","Fri","8:00 AM",480,0,0,"Daily Mass at St. Joseph Church in Dover.","St. Joseph Church, Dover, NH"],
+  [12,"Adoration at St. Joseph Church","Prayer","Mon","7:00 PM",1140,0,0,"Adoration at St. Joseph Church, Mondays 7:00–8:00 PM.","St. Joseph Church, Dover, NH"],
+  [12,"Adoration at St. Joseph Church","Prayer","Wed","8:30 AM",510,0,0,"Adoration at St. Joseph Church, Wednesdays 8:30–9:30 AM.","St. Joseph Church, Dover, NH"],
+  [13,"Sunday Worship","Service","Sun","10:00 AM",600,1,0,"Worship in the sanctuary at Community Church of Durham (9:00 AM in July and August), with Sunday School for children at 10:00 AM.",""],
+  [13,"The Table — Communion","Community","Sun","12:00 PM",720,0,0,"The Table: a Sunday-noon communion gathering at Community Church of Durham — a moveable feast that connects and inspires.",""],
+  [13,"Sunday Eve Youth Bible Study","Youth","Sun","5:00 PM",1020,1,0,"Youth Bible study for middle and high school students, Sundays 5:00–5:45 PM at Community Church of Durham.",""],
+  [13,"High School Youth Group","Youth","Sun","6:30 PM",1110,1,0,"High school youth group, Sunday evenings at Community Church of Durham.",""],
+  [14,"Sunday Worship","Service","Sun","10:00 AM",600,0,0,"Sunday worship in the sanctuary at North Church in Portsmouth.",""],
+  [14,"North Church Knitters","Community","Tue","3:00 PM",900,0,0,"North Church Knitters, Tuesdays 3:00–4:00 PM at the Portsmouth Senior Citizen Center.","Portsmouth Senior Citizen Center, Portsmouth, NH"],
+  [14,"Java with Jenn","Community","Thu","9:00 AM",540,0,0,"Coffee and a chat with Pastor Jenn, Thursday mornings 9:00–10:30 AM at North Church.",""],
+  [15,"Sunday Worship","Service","Sun","10:00 AM",600,0,0,"Sunday worship gathering at Middle Street Baptist Church in Portsmouth.",""],
+  [15,"Seacoast Community Lunch","Community","Wed","12:00 PM",720,0,1,"Seacoast Community Lunch — a free, indoor, seated lunch at Middle Street Baptist Church, Wednesdays 12:00–1:00 PM.",""],
+  [16,"Worship","Service","Sun","8:00 AM",480,0,0,"Sunday worship at Christ Church in Exeter (summer worship is at 9:30 AM).",""],
+  [16,"Worship","Service","Sun","10:00 AM",600,0,0,"Sunday worship at Christ Church in Exeter (summer worship is at 9:30 AM).",""],
+  [16,"Choir Rehearsal","Community","Wed","7:00 PM",1140,0,0,"Christ Church Choir rehearsal, Wednesdays 7:00–8:30 PM, September to May.",""],
+  [17,"Sunday Service","Service","Sun","9:30 AM",570,0,0,"Sunday service at Restoration Church's Dover location, 80 Rutland St.",""],
+  [17,"Sunday Service","Service","Sun","11:15 AM",675,0,0,"Sunday service at Restoration Church's Dover location, 80 Rutland St.",""],
+  [18,"Sunday Worship","Service","Sun","10:30 AM",630,0,0,"A grace-filled Sunday service in the sanctuary at Greenland United Methodist Church, where all generations worship together.",""],
+  [18,"Next Gen Worship","Youth","Sun","10:30 AM",630,1,0,"Next Gen Worship in the chapel at Greenland United Methodist Church — worship led by and for the youth.",""],
+  [18,"Friday Prayer","Prayer","Fri","7:30 PM",1170,0,0,"Friday evening prayer in the sanctuary at Greenland United Methodist Church.",""],
+  [19,"Men's Prayer Group","Men's Group","Wed","6:00 AM",360,0,0,"Men of St. Michael gather for prayer and fellowship Wednesdays at 6 AM in the Raphael Room at Gabriel House.",""],
+  [19,"Adoration","Prayer","Wed","8:30 AM",510,0,0,"Adoration of the Blessed Sacrament at St. Michael Parish, beginning after the 8:00 AM Mass on Wednesday and continuing through the night until Thursday's 8:00 AM Mass.",""],
+  [19,"Coffee and Donuts","Community","Sun","8:30 AM",510,0,1,"Coffee and donuts after the Sunday Masses in Cotter Hall at St. Michael Parish.",""],
+  [19,"High School Youth Group","Youth","Sun","6:30 PM",1110,1,0,"High school youth group at St. Michael Parish — prayer, fun, and fellowship, Sundays 6:30–8:30 PM at Michael House.",""],
+  [20,"Mass at Holy Rosary","Service","Sat","4:00 PM",960,0,0,"Saturday Mass at Holy Rosary Church in Rochester.",""],
+  [20,"Mass at Holy Rosary","Service","Sun","7:30 AM",450,0,0,"Sunday early Mass at Holy Rosary Church.",""],
+  [20,"Mass at Holy Rosary","Service","Sun","9:00 AM",540,0,0,"Sunday Mass at Holy Rosary Church.",""],
+  [20,"Mass at St. Leo Church","Service","Sun","11:00 AM",660,0,0,"Sunday Mass at St. Leo Church, part of Holy Rosary Parish.","St. Leo Church, Rochester, NH"],
+  [20,"Daily Mass","Service","Mon","8:00 AM",480,0,0,"Daily Mass at Holy Rosary Parish, Monday through Thursday at 8:00 AM.",""],
+  [20,"Daily Mass","Service","Tue","8:00 AM",480,0,0,"Daily Mass at Holy Rosary Parish.",""],
+  [20,"Daily Mass","Service","Wed","8:00 AM",480,0,0,"Daily Mass at Holy Rosary Parish.",""],
+  [20,"Daily Mass","Service","Thu","8:00 AM",480,0,0,"Daily Mass at Holy Rosary Parish.",""],
+  [20,"Hour of Reparation","Prayer","Wed","6:00 PM",1080,0,0,"Hour of Reparation prayer group, Wednesdays 6:00–7:00 PM in the St. Joseph Room at Holy Rosary Parish.",""],
+  [20,"Men's Group","Men's Group","Wed","7:00 PM",1140,0,0,"Men's Group in the gathering space at Holy Rosary Parish, Wednesdays 7:00–8:30 PM — all men are invited.",""],
+  [20,"Mercy of Jesus Charismatic Prayer Group","Prayer","Thu","6:30 PM",1110,0,0,"Rosary at 6:30 PM followed by praise and worship and healing prayer ministry, Thursdays at Holy Rosary Church.",""],
+  [22,"Young Adults","Community","Mon","7:00 PM",1140,0,0,"Young Adults (ages 18–29) at Connect Community Church, Mondays 7:00–9:00 PM.",""]
+];
+EXTRA_GATHERINGS.forEach(function(r, i){
+  var c = churchById(r[0]);
+  GATHERINGS.push({
+    id: 1000 + i, churchId: r[0], title: r[1], category: r[2], weekday: r[3],
+    timeLabel: r[4], sortMinutes: r[5],
+    address: r[9] || c.address || (c.name + ", " + c.town + ", " + c.state),
+    description: r[8],
+    expect: "All are welcome. Check the church\u2019s own website for the latest details before you head out.",
+    firstVisitFriendly: true, kidsWelcome: !!r[6], includesMeal: !!r[7],
+    evening: r[5] >= 1020, featured: false
+  });
+});
+GATHERINGS.forEach(function(g){ var c = churchById(g.churchId); g.churchName = c.name; g.town = c.town; g.state = c.state; g.denomination = c.denomination; g.distanceMi = c.distanceMi; g.zip = c.zip; });
 
 /* One-day special events — dated, not weekly patterns. */
 var SPECIALS = [
@@ -572,10 +1017,121 @@ var SPECIALS = [
     flyerAlt: "The church's flyer for The End Times one-day conference: gold lettering over a sunrise sky above Jerusalem, listing the conference topics and the date, Saturday, December 5th",
     firstVisitFriendly: true, kidsWelcome: false, includesMeal: false, evening: false }
 ];
-SPECIALS.forEach(function(g){ var c = churchById(g.churchId); g.churchName = c.name; g.town = c.town; g.denomination = c.denomination; g.distanceMi = c.distanceMi; g.zip = c.zip; });
+/* Seacoast sweep additions (Dec 5, 2026): dated special events verified on
+   each church's own website — at the new churches and at churches already
+   listed. Tuple: [churchId, title, category, dateLabel, weekdayShort,
+   monthShort, dayNum, year, timeLabel, sortMinutes, description, expect,
+   addressOverride]. */
+var EXTRA_SPECIALS = [
+  [2,"Advent Reflections","Special Event","Sunday, December 13, 2026","Sun","Dec","13","2026","4:00 PM",960,"The whole community is invited to gather as we move toward the longest and darkest night of the year — through music and poetry, readings and reflections, together we'll find the light.","Free and open to the whole community.",""],
+  [2,"Carols, Cookies & Community","Special Event","Thursday, December 17, 2026","Thu","Dec","17","2026","6:30 PM",1110,"A festive holiday sing-along of favorite carols and holiday songs, followed by cookies, beverages, and conversation.","No admission charge.",""],
+  [2,"Traditional Christmas Eve Candlelight Service","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","7:00 PM",1140,"Traditional Christmas Eve candlelight service with the First Parish choirs and guest musicians.","All are welcome.",""],
+  [3,"Christmas Eve at Grace","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","1:00 PM, 3:00 PM, 5:30 PM & 7:30 PM",780,"Four Christmas Eve gatherings celebrating the good news that Jesus Christ our Savior is born — worship, prayer, and a special Christmas message. Grace Kids programming (birth–PreK) runs at the 1:00, 3:00, and 5:30 PM gatherings.","RSVP requested on the church's website.",""],
+  [5,"Hallelujah — Christmas Concert","Concert","Sunday, December 6, 2026","Sun","Dec","6","2026","7:00 PM",1140,"Hallelujah, a Christmas concert at St. John's United Methodist Church, 7:00–8:00 PM.","All are welcome.",""],
+  [6,"Family Christmas Party","Special Event","Sunday, December 6, 2026","Sun","Dec","6","2026","After the 9:00 AM service",570,"Bethany's annual Family Christmas Party, right after the 9:00 AM service — refreshments, Christmas crafts, and fellowship. Held at all campuses.","At the Greenland campus, 500 Breakfast Hill Rd.",""],
+  [6,"Follow: A Family Christmas Show","Special Event","December 11–13, 2026","Fri","Dec","11","2026","See church site for showtimes",600,"Follow: a family Christmas show at the Greenland campus — a Christmas adventure filled with music, laughter, and a heartwarming story.","Check bethanychurch.com for showtimes.","Bethany Church, 500 Breakfast Hill Rd, Greenland, NH 03840"],
+  [6,"Missions Trip Info Meeting","Special Event","Sunday, December 13, 2026","Sun","Dec","13","2026","10:30 AM",630,"Info meeting at the Greenland campus for a 9-day Costa Rica service trip this spring supporting missionaries in La Carpio, Costa Rica.","",""],
+  [6,"Christmas Eve Family Service","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","3:00 PM",900,"Christmas Eve family service at Bethany Church, with a kids choir opportunity at the 3:00 PM family service (all campuses).","",""],
+  [6,"Deep Freeze (Grades 6–12)","Youth","January 22–24, 2027","Fri","Jan","22","2027","Weekend retreat",600,"Deep Freeze weekend for students in grades 6–12 — snow tubing, worship, and Biblical teaching.","See bethanychurch.com for details and registration.",""],
+  [8,"Exploring Baptism Class","Special Event","Sunday, January 17, 2027","Sun","Jan","17","2027","10:30 AM",630,"Exploring Baptism class in Room 4 off the Function Hall at Durham Evangelical Church, 10:30–11:30 AM.","",""],
+  [11,"Women's Craft Day","Special Event","Saturday, December 5, 2026","Sat","Dec","5","2026","1:00 PM",780,"Women's Craft Day on the Corpus Christi Parish calendar.","",""],
+  [11,"Young Adult Brunch","Special Event","Sunday, December 6, 2026","Sun","Dec","6","2026","11:30 AM",690,"Young adult brunch at Corpus Christi Parish.","",""],
+  [11,"Advent Evensong","Prayer","Sunday, December 6, 2026","Sun","Dec","6","2026","6:00 PM",1080,"Advent Evensong at Corpus Christi Parish.","",""],
+  [11,"Young Adult Line Dancing","Special Event","Friday, December 11, 2026","Fri","Dec","11","2026","6:30 PM",1110,"Young adult line dancing at Corpus Christi Parish.","",""],
+  [12,"Rorate Caeli Mass","Service","Saturday, December 5, 2026","Sat","Dec","5","2026","6:30 AM",390,"Rorate Caeli candlelight sunrise Mass at St. Joseph Church — also on Saturday, December 12 and Saturday, December 19.","At St. Joseph Church, Dover.","St. Joseph Church, Dover, NH"],
+  [12,"Immaculate Conception Masses","Service","Tuesday, December 8, 2026","Tue","Dec","8","2026","Vigil Dec 7, 6:00 PM · Dec 8, 8:00 AM & 12:00 PM",480,"Immaculate Conception Masses at St. Joseph Church: vigil on Monday, December 7 at 6:00 PM, and Tuesday, December 8 at 8:00 AM and 12:00 PM.","","St. Joseph Church, Dover, NH"],
+  [12,"Christmas Masses","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","4:00 PM & Midnight",960,"Christmas Masses: 4:00 PM with the Children's Choir at St. Mary Church, 4:00 PM at St. Joseph Church, and Midnight Mass at St. Joseph Church.","",""],
+  [12,"Mary, Mother of God Masses","Service","Thursday, December 31, 2026","Thu","Dec","31","2026","Dec 31, 4:00 PM · Jan 1, 9:00 AM & 11:00 AM",960,"Mary, Mother of God: vigil Mass December 31 at 4:00 PM and Masses January 1 at 9:00 AM and 11:00 AM, at St. Joseph Church.","","St. Joseph Church, Dover, NH"],
+  [13,"Annual Christmas Fair","Special Event","Saturday, December 5, 2026","Sat","Dec","5","2026","Time not listed",600,"Community Church of Durham's annual Christmas Fair, held on the first Saturday of December — baked goods, Christmas crafts and decorations, jewelry, vintage items, and a silent auction.","Check ccdurham.org for the day's hours.",""],
+  [14,"Holly Shoppe Fair","Special Event","Saturday, December 5, 2026","Sat","Dec","5","2026","10:00 AM – 2:00 PM",600,"The Holly Shoppe Fair at North Church — hand-crafted works, knitted and crocheted items, and fabric creations for the holiday season.","A delightful way to begin the holiday season.",""],
+  [14,"Messiah Sing","Concert","Friday, December 18, 2026","Fri","Dec","18","2026","7:00 PM",1140,"Portsmouth Pro Musica director Priscilla French leads Part One of Handel's Messiah plus the Hallelujah Chorus, with professional soloists and instrumentalists — the audience is the chorus.","A public, ticketed event.",""],
+  [14,"North Church Christmas Pageant","Special Event","Sunday, December 20, 2026","Sun","Dec","20","2026","During Sunday worship",600,"The North Church Christmas Pageant, during the Sunday service.","",""],
+  [14,"North Church Sings! Candlelight Stroll","Special Event","Sunday, December 20, 2026","Sun","Dec","20","2026","2:00 PM – 4:00 PM",840,"North Church Sings! at the Candlelight Stroll at Strawberry Banke in Portsmouth.","At Strawberry Banke, Portsmouth.","Strawberry Banke, Portsmouth, NH"],
+  [15,"Christmas Eve Service","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","4:30 PM",990,"Christmas Eve service at Middle Street Baptist Church, about 45 minutes, with glow sticks for kids.","The offering benefits the Clipper Family Fund, which provides emergency assistance to Portsmouth High School students in need and their families.",""],
+  [16,"Christmas Baskets Distribution","Community","Saturday, December 19, 2026","Sat","Dec","19","2026","8:00 AM – 10:00 AM",480,"Service project: Christmas Baskets distribution at Christ Church, Exeter.","",""],
+  [16,"Christmas Eve Candlelight Service","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","Prelude 7:30 PM · Service 8:00 PM",1170,"Christmas Eve at Christ Church: a musical prelude with the Christ Church choir at 7:30 PM, followed by the Candlelight Service at 8:00 PM.","",""],
+  [19,"Immaculate Conception","Service","Tuesday, December 8, 2026","Tue","Dec","8","2026","8:00 AM & 7:00 PM",480,"Immaculate Conception holy day Masses at St. Michael Parish.","",""],
+  [19,"Baptismal Class","Special Event","Thursday, December 17, 2026","Thu","Dec","17","2026","7:00 PM",1140,"Baptismal class at St. Michael Parish.","Register with Deacon Eric before attending.",""],
+  [19,"Christmas Eve Masses","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","4:00 PM, 7:00 PM & Midnight",960,"Christmas Eve Masses at St. Michael Parish at 4:00 PM, 7:00 PM, and midnight — with a Living Nativity in the church before the 4:00 PM Mass.","A Mass is also held downstairs in Cotter Hall at 4:00 PM.",""],
+  [19,"Christmas Day Mass","Service","Friday, December 25, 2026","Fri","Dec","25","2026","9:00 AM",540,"Christmas Day Mass at St. Michael Parish (the parish's holy-days listing also shows a 12:00 AM Mass).","",""],
+  [20,"Immaculate Conception Masses","Service","Tuesday, December 8, 2026","Tue","Dec","8","2026","Dec 7, 6:00 PM · Dec 8, 8:00 AM & 12:00 PM",480,"Immaculate Conception Masses: December 7 at 6:00 PM at Our Lady of the Holy Rosary Church; December 8 at 8:00 AM at Holy Rosary and 12:00 PM at St. Leo Church.","",""],
+  [20,"Christmas Masses","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","Dec 24, 4:00 PM · Dec 25, 12:00 AM, 9:00 AM & 11:00 AM",960,"Nativity of Our Lord Masses: Christmas Eve at 4:00 PM at Holy Rosary; Christmas Day at 12:00 AM and 9:00 AM at Holy Rosary and 11:00 AM at St. Leo Church.","",""],
+  [20,"Mary, Mother of God Masses","Service","Thursday, December 31, 2026","Thu","Dec","31","2026","Dec 31, 4:00 PM · Jan 1, 9:00 AM & 11:00 AM",960,"Mary, Mother of God Masses: December 31 at 4:00 PM at Holy Rosary; January 1 at 9:00 AM at Holy Rosary and 11:00 AM at St. Leo Church.","",""],
+  [21,"Christmas Fellowship","Special Event","Sunday, December 20, 2026","Sun","Dec","20","2026","1:30 PM",810,"Freedom Point's annual Christmas Fellowship: lunch with your family group first, then join everyone at Orchard Christian Fellowship for worship and a Christmas Cookie Fellowship.","",""],
+  [22,"Lion of Judah Prayer and Fasting","Prayer","January 4–25, 2027","Mon","Jan","4","2027","Jan 4, 6:00 PM – Jan 25, 6:00 PM",1080,"Connect Community Church's Lion of Judah Prayer and Fasting — the fast starts January 4 at 6:00 PM and ends January 25 at 6:00 PM.","",""],
+  [32,"Hometown Christmas Show","Concert","Saturday, December 5, 2026","Sat","Dec","5","2026","5:30 PM",1050,"A Hometown Christmas Show at First United Methodist Church of Rochester.","",""],
+  [32,"UWiF Holiday Gathering","Special Event","Saturday, December 12, 2026","Sat","Dec","12","2026","11:30 AM",690,"United Women in Faith (UWiF) holiday gathering at First United Methodist Church of Rochester.","",""],
+  [35,"The Messiah Oratorio","Concert","Saturday, December 12, 2026","Sat","Dec","12","2026","6:00 PM",1080,"The Messiah Oratorio at Trinity Anglican Church in Rochester.","Entry is $20, as listed by the church.",""],
+  [35,"Lighting of the Christmas Crèche & Vespers","Service","Saturday, December 19, 2026","Sat","Dec","19","2026","6:00 PM",1080,"Lighting of the Christmas Crèche with special Vespers and carols at Trinity Anglican Church.","",""],
+  [35,"Christmas Eve — Vigil & Midnight Mass","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","7:00 PM & 11:00 PM",1140,"Christmas Eve at Trinity Anglican Church: Vigil of the Nativity at 7:00 PM and Midnight Mass at 11:00 PM.","",""],
+  [35,"Feast of the Incarnation","Service","Friday, December 25, 2026","Fri","Dec","25","2026","11:00 AM",660,"Christmas Day Feast of the Incarnation service at Trinity Anglican Church.","",""],
+  [47,"Seacoast NAACP Meeting","Community","Monday, December 7, 2026","Mon","Dec","7","2026","6:30 PM",1110,"Seacoast NAACP meeting, listed among Christ Episcopal Church's upcoming activities.","On Zoom only, per the church's site.",""],
+  [52,"Lessons and Carols Service","Concert","Sunday, December 13, 2026","Sun","Dec","13","2026","5:00 PM",1020,"Lessons and Carols service at St. John's Episcopal Church in Portsmouth.","",""],
+  [52,"Blue Christmas Service","Service","Thursday, December 17, 2026","Thu","Dec","17","2026","6:00 PM",1080,"A Blue Christmas service at St. John's Episcopal Church — a quieter service in the Christmas season.","",""],
+  [52,"The Christmas Pageant","Special Event","Sunday, December 20, 2026","Sun","Dec","20","2026","10:00 AM",600,"The Christmas Pageant at St. John's Episcopal Church in Portsmouth.","",""],
+  [52,"Christmas Eve at St. John's","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","4:00 PM, 8:30 PM & 11:00 PM",960,"Christmas Eve at St. John's: a family-friendly Feast of the Nativity service with children's choir at 4:00 PM, a festive service at 8:30 PM (musical prelude from 8:00 PM), and a Candlelight Rite I service at 11:00 PM.","In person only, per the church's site.",""],
+  [52,"Christmas Morning Rite II","Service","Friday, December 25, 2026","Fri","Dec","25","2026","10:00 AM",600,"Christmas Morning Rite II service at St. John's Episcopal Church.","",""],
+  [52,"All Ages Epiphany Star Festival","Special Event","Monday, January 4, 2027","Mon","Jan","4","2027","10:00 AM",600,"All Ages Epiphany Star Festival at St. John's Episcopal Church in Portsmouth.","",""],
+  [67,"Annual Sugarplum Cookie Walk","Special Event","Sunday, December 13, 2026","Sun","Dec","13","2026","11:00 AM",660,"The annual Sugarplum Cookie Walk at Hampton United Methodist Church, in Carter Hall after the 10:00 AM worship service.","",""],
+  [70,"2027 Opening Weekend","Special Event","May 22–23, 2027","Sat","May","22","2027","Opening weekend",600,"Saint Patrick Church — a seasonal mission church in the heart of Hampton Beach — opens for the 2027 season the weekend of May 22/23. Masses are offered from mid-May through Columbus Day.","",""],
+  [72,"Christmas Eve Service","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","5:00 PM",1020,"Christmas Eve at the United Church of Christ, North Hampton.","",""],
+  [75,"21 Days of Prayer and Fasting","Prayer","January 4–24, 2027","Mon","Jan","4","2027","Begins Jan 4, 6:00 AM",360,"Brook of Hope's 21 Days of Prayer and Fasting, January 4–24, 2027.","",""],
+  [75,"Revival Nights","Special Event","January 10–15, 2027","Sun","Jan","10","2027","6:30 PM",1110,"Revival Nights during the 21 Days of Prayer and Fasting at Brook of Hope, with guest evangelists Nathan Pimental and Wesley Aggrey.","",""],
+  [84,"STM Christmas Fair","Special Event","Saturday, December 5, 2026","Sat","Dec","5","2026","Time not listed",600,"The St. Thomas More Christmas Fair in Durham.","See the parish site for the day's hours.",""],
+  [84,"Christmas Party — Student Center","Special Event","Saturday, December 5, 2026","Sat","Dec","5","2026","7:00 PM",1140,"Christmas party at the St. Thomas More Student Center in Durham.","",""],
+  [86,"Immaculate Conception","Service","Monday, December 7, 2026","Mon","Dec","7","2026","5:30 PM",1050,"Immaculate Conception holy day observance at St. Mary Church in Newmarket.","",""],
+  [86,"Immaculate Conception","Service","Tuesday, December 8, 2026","Tue","Dec","8","2026","7:00 AM",420,"Immaculate Conception Mass at St. Mary Church in Newmarket.","",""],
+  [86,"Nativity of Our Lord — Christmas Eve","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","4:00 PM",960,"Christmas Eve Mass (Nativity of Our Lord) at St. Mary Church in Newmarket.","",""],
+  [86,"Nativity of Our Lord — Christmas Day","Service","Friday, December 25, 2026","Fri","Dec","25","2026","9:30 AM",570,"Christmas Day Mass (Nativity of Our Lord) at St. Mary Church in Newmarket.","",""],
+  [87,"Second Sunday of Advent Worship","Service","Sunday, December 6, 2026","Sun","Dec","6","2026","Time not listed",600,"Second Sunday of Advent worship at Lee Church Congregational — Nothing is Impossible: #morepeace, a Communion Sunday with the children's choir and adult choir singing.","Pastor Cat leading.",""],
+  [87,"A Funky Diva Christmas","Concert","Saturday, December 12, 2026","Sat","Dec","12","2026","3:00 PM – 4:00 PM",900,"North River Music presents A Funky Diva Christmas at Lee Church Congregational.","",""],
+  [87,"Living Nativity","Special Event","Sunday, December 13, 2026","Sun","Dec","13","2026","1:30 PM",810,"The Lee Church Living Nativity at Lee Church Congregational.","",""],
+  [87,"Fourth Sunday of Advent Worship","Service","Sunday, December 20, 2026","Sun","Dec","20","2026","Time not listed",600,"Fourth Sunday of Advent worship at Lee Church Congregational — This Will Be a Sign: #morelove.","",""],
+  [87,"Christmas Eve Pageant Service","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","4:30 PM",990,"Christmas Eve service with an unrehearsed all-ages Christmas pageant at Lee Church Congregational.","",""],
+  [87,"Christmas Eve Lessons & Carols","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","7:30 PM",1170,"Christmas Eve service of lessons, anthems, and carols at Lee Church Congregational.","",""],
+  [87,"Café Church","Service","Sunday, December 27, 2026","Sun","Dec","27","2026","Time not listed",600,"Café Church at Lee Church Congregational on the first Sunday after Christmas, led by the Rev. Paul Cullity.","",""],
+  [89,"First Service at the New Location","Service","Sunday, December 6, 2026","Sun","Dec","6","2026","10:00 AM",600,"Journey Church is moving — first service at its new home, 436 Route 108 in Somersworth, on December 6 at 10:00 AM.","New home. Same Journey.","436 Route 108, Somersworth, NH"],
+  [90,"Food Pantry Box Building for Christmas","Community","Friday, December 18, 2026","Fri","Dec","18","2026","6:00 PM – 8:00 PM",1080,"Barrington Food Pantry box building for Christmas, listed by First Congregational Church of Barrington.","At the Barrington Town Gym, 105 Ramsdell Lane.","Barrington Town Gym, 105 Ramsdell Lane, Barrington, NH"],
+  [91,"Annual Business Meeting","Special Event","Sunday, December 13, 2026","Sun","Dec","13","2026","11:30 AM",690,"BeFree Barrington's annual business meeting.","",""],
+  [91,"Senior Game Gathering","Community","Tuesday, December 15, 2026","Tue","Dec","15","2026","1:00 PM",780,"Senior Game Gathering at BeFree Community Church in Barrington.","",""],
+  [91,"Christmas Eve Service","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","6:00 PM",1080,"Christmas Eve service at BeFree Community Church, 118 Church Street, Barrington.","",""],
+  [95,"Baptismal Preparation Class","Special Event","Saturday, December 5, 2026","Sat","Dec","5","2026","9:00 AM",540,"Baptismal preparation class at St. Joseph Parish in Epping.","",""],
+  [95,"Immaculate Conception Masses","Service","Tuesday, December 8, 2026","Tue","Dec","8","2026","8:30 AM & 6:00 PM",510,"Immaculate Conception, a holy day of obligation — Masses at 8:30 AM and 6:00 PM at St. Joseph Parish in Epping.","",""],
+  [95,"Confession, Adoration & Mass","Prayer","Wednesday, December 9, 2026","Wed","Dec","9","2026","5:45 PM",1065,"Exposition at 5:45 PM, confessions until 6:45 PM, and Holy Mass at 7:00 PM at St. Joseph Parish in Epping.","",""],
+  [95,"Adoration, Confessions & Rorate Mass","Prayer","Wednesday, December 16, 2026","Wed","Dec","16","2026","7:00 PM",1140,"Rorate Mass at St. Joseph Parish in Epping, with adoration and confessions beginning at 5:45 PM.","",""],
+  [95,"Wreaths Across America","Community","Saturday, December 19, 2026","Sat","Dec","19","2026","Time not listed",600,"Wreaths Across America with the Knights of Columbus at St. Joseph Parish in Epping.","",""],
+  [95,"Men of St. Joseph","Men's Group","Saturday, December 19, 2026","Sat","Dec","19","2026","7:00 AM – 9:00 AM",420,"Men of St. Joseph gathering at St. Joseph Parish in Epping, 7:00–9:00 AM.","",""],
+  [95,"Christmas Eve Masses","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","4:00 PM, 6:00 PM & Midnight",960,"Christmas Eve Masses at St. Joseph Parish in Epping: 4:00 PM, 6:00 PM, and midnight.","",""],
+  [95,"Christmas Day Mass","Service","Friday, December 25, 2026","Fri","Dec","25","2026","9:00 AM",540,"Christmas Day Mass at St. Joseph Parish in Epping.","",""],
+  [98,"Christmas Eve Service","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","5:00 PM",1020,"Christmas Eve service at Bethany Church's Kittery Point campus.","",""],
+  [102,"Christmas Eve Mass","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","6:00 PM",1080,"Christmas Eve Mass (Nativity of Our Lord) at St. Raphael Church in Kittery.","",""],
+  [102,"Christmas Day Mass","Service","Friday, December 25, 2026","Fri","Dec","25","2026","10:00 AM",600,"Christmas Day Mass at St. Raphael Church in Kittery.","",""],
+  [107,"Christmas Eve Worship","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","4:00 PM & 8:00 PM",960,"Christmas Eve at St. George's in York: worship with carols and candles at 4:00 PM, and a Festival Holy Eucharist at 8:00 PM.","",""],
+  [107,"Christmas Day Eucharist","Service","Friday, December 25, 2026","Fri","Dec","25","2026","10:00 AM",600,"Christmas Day Eucharist at St. George's Episcopal Church in York.","",""],
+  [113,"Christmas Eve Masses","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","4:00 PM & 10:00 PM",960,"Christmas Eve Masses (Nativity of Our Lord) at St. Christopher Church in York: 4:00 PM and 10:00 PM.","",""],
+  [113,"Mary, Mother of God — Vigil Mass","Service","Thursday, December 31, 2026","Thu","Dec","31","2026","6:30 PM",1110,"Mary, Mother of God vigil Mass at St. Christopher Church in York.","",""],
+  [113,"Mary, Mother of God Mass","Service","Friday, January 1, 2027","Fri","Jan","1","2027","8:00 AM",480,"Mary, Mother of God Mass at St. Christopher Church in York.","",""],
+  [115,"Celebrate the Wonder — Candlelight Services","Service","Sunday, December 20, 2026","Sun","Dec","20","2026","9:00 AM & 11:00 AM",540,"Celebrate the Wonder — special Christmas candlelight services at Christian Life Church in Eliot, at 9:00 and 11:00 AM.","",""],
+  [123,"Christmas Eve Masses","Service","Thursday, December 24, 2026","Thu","Dec","24","2026","4:00 PM & 6:00 PM",960,"Christmas Eve Masses (Nativity of Our Lord) at Our Lady of the Angels Church in South Berwick: 4:00 PM and 6:00 PM.","",""],
+  [123,"Christmas Day Mass","Service","Friday, December 25, 2026","Fri","Dec","25","2026","10:00 AM",600,"Christmas Day Mass at Our Lady of the Angels Church in South Berwick.","",""],
+  [123,"Mary, Mother of God — Vigil Mass","Service","Thursday, December 31, 2026","Thu","Dec","31","2026","6:30 PM",1110,"Mary, Mother of God vigil Mass at Our Lady of the Angels Church in South Berwick.","",""],
+  [123,"Mary, Mother of God Mass","Service","Friday, January 1, 2027","Fri","Jan","1","2027","8:00 AM",480,"Mary, Mother of God Mass at Our Lady of the Angels Church in South Berwick.","",""]
+];
+EXTRA_SPECIALS.forEach(function(r, i){
+  var c = churchById(r[0]);
+  SPECIALS.push({
+    id: 2000 + i, churchId: r[0], title: r[1], category: r[2],
+    dateLabel: r[3], weekdayShort: r[4], monthShort: r[5], dayNum: r[6], year: r[7],
+    timeLabel: r[8], sortMinutes: r[9],
+    address: r[12] || c.address || (c.name + ", " + c.town + ", " + c.state),
+    description: r[10], expect: r[11], topics: [], flyer: null,
+    firstVisitFriendly: true, kidsWelcome: false, includesMeal: false, evening: r[9] >= 1020
+  });
+});
+SPECIALS.forEach(function(g){ var c = churchById(g.churchId); g.churchName = c.name; g.town = c.town; g.state = c.state; g.denomination = c.denomination; g.distanceMi = c.distanceMi; g.zip = c.zip; });
 
 var CATEGORIES = ["All","Service","Bible Study","Prayer","Youth","Worship Night","Recovery","Men's Group","Women's Group","Community","Kids & Family"];
-var TOWNS = ["Dover","Somersworth","Rochester","Portsmouth","Greenland","Durham","Exeter"];
+var TOWNS = ["Dover","Somersworth","Rochester","Portsmouth","Greenland","Durham","Exeter","Rollinsford","Farmington","Newington","New Castle","Hampton","North Hampton","Hampton Falls","Seabrook","Stratham","Newmarket","Lee","Madbury","Barrington","Epping","Kittery","Eliot","South Berwick","York"];
 var DAY_ORDER = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 var DAY_LONG = { Mon:"Monday", Tue:"Tuesday", Wed:"Wednesday", Thu:"Thursday", Fri:"Friday", Sat:"Saturday", Sun:"Sunday" };
 var JS_DAY = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -659,7 +1215,7 @@ var CAL_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" strok
 function cardHtml(g){
   var tags = '<span class="tag cat">'+esc(g.category)+'</span><span class="tag free">Free</span>';
   if (g.firstVisitFriendly) tags += '<span class="tag plain">First visit friendly</span>';
-  var meta = '<span class="mi">'+CLOCK_SVG+' '+esc(g.timeLabel)+'</span><span>'+esc(g.denomination)+'</span>';
+  var meta = '<span class="mi">'+CLOCK_SVG+' '+esc(g.timeLabel)+'</span>' + (g.denomination ? '<span>'+esc(g.denomination)+'</span>' : '');
   if (g.includesMeal) meta += '<span>Includes food</span>';
   if (g.kidsWelcome) meta += '<span>Kids welcome</span>';
   var dateBox = g.dateLabel
@@ -668,7 +1224,7 @@ function cardHtml(g){
   return '<button type="button" class="event-card" data-open="'+g.id+'" aria-label="'+esc(g.title)+' at '+esc(g.churchName)+' \u2014 details">'
     + dateBox
     + '<span class="event-main"><span class="title">'+esc(g.title)+'</span>'
-    + '<span class="church">'+esc(g.churchName)+' \u00B7 '+esc(g.town)+', NH</span>'
+    + '<span class="church">'+esc(g.churchName)+' \u00B7 '+esc(g.town)+', '+esc(g.state)+'</span>'
     + '<span class="event-meta">'+meta+'</span>'
     + '<span class="tags">'+tags+'</span></span>'
     + '<span class="event-side">'+g.distanceMi.toFixed(1)+' mi<span>from Dover</span></span>'
@@ -739,27 +1295,27 @@ function renderSpecials(){
   var html = "";
   SPECIALS.forEach(function(g){
     var c = churchById(g.churchId);
-    var topics = g.topics.map(function(t){ return '<span class="tag plain">'+esc(t)+'</span>'; }).join("");
+    var topics = (g.topics || []).map(function(t){ return '<span class="tag plain">'+esc(t)+'</span>'; }).join("");
     var dirUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(g.address);
-    html += '<article class="special-card">'
+    var actions = '<a class="primary" href="'+dirUrl+'" target="_blank" rel="noopener noreferrer">Get directions</a>';
+    if (c.website) actions += '<a class="secondary" href="'+esc(c.website)+'" target="_blank" rel="noopener noreferrer">Church website</a>';
+    if (c.youtube) actions += '<a class="secondary" href="'+esc(c.youtube)+'" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>';
+    var flyerHtml = g.flyer ? '<img class="special-flyer" src="'+esc(g.flyer)+'" alt="'+esc(g.flyerAlt || "")+'" loading="lazy" />' : "";
+    html += '<article class="special-card'+(g.flyer ? "" : " no-flyer")+'">'
       + '<div class="special-date"><small>'+esc(g.weekdayShort)+' \u00B7 '+esc(g.monthShort)+'</small><b>'+esc(g.dayNum)+'</b><span>'+esc(g.year)+'</span></div>'
       + '<div class="special-body">'
-      + '<span class="kicker">One-day conference \u00B7 '+esc(g.town)+', NH</span>'
+      + '<span class="kicker">'+esc(g.category)+' \u00B7 '+esc(g.town)+', '+esc(g.state)+'</span>'
       + '<h3>'+esc(g.title)+'</h3>'
-      + '<p class="churchline">'+esc(g.churchName)+' \u00B7 '+esc(c.denomination)+'</p>'
+      + '<p class="churchline">'+esc(g.churchName)+(c.denomination ? ' \u00B7 '+esc(c.denomination) : '')+'</p>'
       + '<div class="special-meta">'
       + '<span class="mi">'+CAL_SVG+' '+esc(g.dateLabel)+'</span>'
       + '<span class="mi">'+CLOCK_SVG+' '+esc(g.timeLabel)+'</span>'
       + '<span class="mi">'+PIN_SVG+' '+esc(g.address)+'</span>'
       + '</div>'
-      + '<p class="desc">'+esc(g.description)+' '+esc(g.expect)+'</p>'
-      + '<div class="tags">'+topics+'</div>'
-      + '<div class="special-actions">'
-      + '<a class="primary" href="'+dirUrl+'" target="_blank" rel="noopener noreferrer">Get directions</a>'
-      + '<a class="secondary" href="'+esc(c.website)+'" target="_blank" rel="noopener noreferrer">Church website</a>'
-      + '<a class="secondary" href="'+esc(c.youtube)+'" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>'
-      + '</div></div>'
-      + '<img class="special-flyer" src="'+esc(g.flyer)+'" alt="'+esc(g.flyerAlt)+'" loading="lazy" />'
+      + '<p class="desc">'+esc(g.description)+(g.expect ? ' '+esc(g.expect) : '')+'</p>'
+      + (topics ? '<div class="tags">'+topics+'</div>' : '')
+      + '<div class="special-actions">'+actions+'</div></div>'
+      + flyerHtml
       + '</article>';
   });
   $("specialList").innerHTML = html;
@@ -812,7 +1368,7 @@ function openModal(id){
   if (!g) return;
   $("modalCat").textContent = g.category;
   $("modalTitle").textContent = g.title;
-  $("modalChurch").textContent = g.churchName + " \u00B7 " + g.town + ", NH";
+  $("modalChurch").textContent = g.churchName + " \u00B7 " + g.town + ", " + g.state;
   $("modalMeta").innerHTML =
     '<span class="mi">'+CAL_SVG+' '+(g.dateLabel ? esc(g.dateLabel) + ' \u00B7 one day only' : 'Every '+DAY_LONG[g.weekday])+'</span>'
     + '<span class="mi">'+CLOCK_SVG+' '+esc(g.timeLabel)+'</span>'
